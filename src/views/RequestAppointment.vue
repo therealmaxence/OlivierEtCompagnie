@@ -45,6 +45,9 @@ const body = computed(() => {
 const mailtoLink = computed(() => {
   return `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(subject.value)}&body=${body.value}`;
 });
+const isFormValid = computed(() => {
+  return form.value.clientName.trim().length > 0 && form.value.clientPhone.trim().length > 0;
+});
 </script>
 
 <template>
@@ -77,12 +80,23 @@ const mailtoLink = computed(() => {
           </h3>
           <div class="grid md:grid-cols-2 gap-4">
             <div class="space-y-2">
-              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Votre Nom</label>
-              <input v-model="form.clientName" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Jean Dupont">
+              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Votre Nom <span class="text-retro-red dark:text-retro-yellow">*</span></label>
+              <input v-model="form.clientName" required type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Jean Dupont">
             </div>
             <div class="space-y-2">
-              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Téléphone</label>
-              <input v-model="form.clientPhone" type="tel" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="06 12 34 56 78">
+              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Téléphone <span class="text-retro-red dark:text-retro-yellow">*</span></label>
+              <input 
+                v-model="form.clientPhone" 
+                required
+                @input="(e) => { 
+                  const target = e.target as HTMLInputElement;
+                  target.value = target.value.replace(/[^0-9+\s()-]/g, '');
+                  form.clientPhone = target.value;
+                }"
+                type="tel" 
+                class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" 
+                placeholder="06 12 34 56 78"
+              >
             </div>
           </div>
         </div>
@@ -123,11 +137,17 @@ const mailtoLink = computed(() => {
 
         <div class="pt-6 flex flex-col gap-4">
           <a 
-            :href="mailtoLink"
-            class="block w-full bg-retro-red text-retro-cream font-bold text-xl py-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 text-center flex items-center justify-center gap-3"
+            :href="isFormValid ? mailtoLink : undefined"
+            @click="!isFormValid && $event.preventDefault()"
+            :class="[
+              'block w-full font-bold text-xl py-4 rounded-xl border-2 shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] transition-all duration-200 text-center flex items-center justify-center gap-3',
+              isFormValid 
+                ? 'bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream hover:shadow-none hover:translate-x-1 hover:translate-y-1 cursor-pointer' 
+                : 'bg-gray-300 dark:bg-gray-700 text-gray-500 border-gray-400 cursor-not-allowed opacity-75 shadow-none'
+            ]"
           >
             <Mail />
-            Envoyer la demande par email
+            {{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}
           </a>
 
           <a 

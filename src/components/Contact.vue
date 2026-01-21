@@ -26,12 +26,12 @@ import { SITE_INFO } from '../data/siteInfo';
              <span class="font-semibold hidden md:inline">{{ SITE_INFO.email }}</span>
           </a>
           
-          <div class="flex items-center gap-4 hover:translate-x-2 transition-transform group cursor-default">
+          <a :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_INFO.address)}`" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
              <div class="w-12 h-12 bg-retro-chocolate dark:bg-retro-cream rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-chocolate text-retro-cream dark:text-retro-chocolate group-hover:shadow-[2px_2px_0px_0px_#EAB308] transition-shadow">
                <MapPin :size="20" />
              </div>
              <span class="font-semibold">{{ SITE_INFO.address }}</span>
-          </div>
+          </a>
         </div>
       </div>
 

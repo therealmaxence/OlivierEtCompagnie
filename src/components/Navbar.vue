@@ -20,10 +20,10 @@ const { isDark, toggleTheme } = useTheme();
 
     <!-- Desktop Menu -->
     <div class="hidden md:flex items-center gap-8 font-body font-semibold text-retro-chocolate dark:text-retro-cream">
-      <router-link to="/#services" class="hover:text-retro-red dark:hover:text-retro-yellow transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-retro-red dark:after:bg-retro-yellow after:transition-all hover:after:w-full">Services</router-link>
-      <router-link to="/#gallery" class="hover:text-retro-red dark:hover:text-retro-yellow transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-retro-red dark:after:bg-retro-yellow after:transition-all hover:after:w-full">Galerie</router-link>
-      <router-link to="/horraires" class="hover:text-retro-red dark:hover:text-retro-yellow transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-retro-red dark:after:bg-retro-yellow after:transition-all hover:after:w-full" active-class="text-retro-red dark:text-retro-yellow after:w-full">Horraires</router-link>
-      <router-link to="/#contact" class="hover:text-retro-red dark:hover:text-retro-yellow transition-colors relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-retro-red dark:after:bg-retro-yellow after:transition-all hover:after:w-full">Contact</router-link>
+      <router-link to="/#services" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Services</router-link>
+      <router-link to="/#gallery" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Galerie</router-link>
+      <router-link to="/horraires" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle" active-class="text-retro-red dark:text-retro-yellow animate-pulse">Horraires</router-link>
+      <router-link to="/#contact" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Contact</router-link>
     </div>
 
     <div class="hidden md:flex items-center gap-4">
@@ -32,7 +32,7 @@ const { isDark, toggleTheme } = useTheme();
         <Moon v-else :size="24" />
       </button>
 
-      <button @click="$router.push('/rendez-vous')" class="bg-retro-yellow text-retro-chocolate font-bold py-2 px-6 rounded-full border-2 border-retro-chocolate shadow-[4px_4px_0px_0px_#4B2C20] dark:shadow-[4px_4px_0px_0px_#FDF5E6] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200">
+      <button @click="$router.push('/rendez-vous')" class="bg-retro-yellow text-retro-chocolate font-bold py-2 px-6 rounded-full border-2 border-retro-chocolate shadow-[4px_4px_0px_0px_#4B2C20] dark:shadow-[4px_4px_0px_0px_#FDF5E6] hover:shadow-none dark:hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200">
         Demander RDV
       </button>
     </div>

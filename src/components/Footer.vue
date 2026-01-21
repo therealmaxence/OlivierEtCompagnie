@@ -3,7 +3,12 @@ import { SITE_INFO } from '../data/siteInfo';
 </script>
 
 <template>
-  <footer class="bg-retro-chocolate dark:bg-[#1A100C] text-retro-cream py-12 px-6 border-t-8 border-retro-yellow transition-colors duration-300">
+  <div class="relative text-retro-blue dark:text-[#1A100C]">
+    <svg class="w-full h-12 md:h-16 fill-current bg-retro-cream dark:bg-retro-chocolate transition-colors duration-300 transform translate-y-1" viewBox="0 0 1440 320" preserveAspectRatio="none">
+        <path d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,208C1248,224,1344,192,1392,176L1440,160L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path>
+    </svg>
+  </div>
+  <footer class="bg-retro-chocolate dark:bg-[#1A100C] text-retro-cream py-12 px-6 border-b-8 border-retro-yellow transition-colors duration-300">
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
       <div class="text-center md:text-left">
         <h2 class="font-display text-3xl mb-2">{{ SITE_INFO.name }}</h2>

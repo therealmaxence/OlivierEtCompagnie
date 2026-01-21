@@ -4,7 +4,7 @@ import { services } from '../data/services';
 </script>
 
 <template>
-  <section id="services" class="py-24 px-6 bg-white dark:bg-[#3E241A] relative border-t-2 border-b-2 border-retro-chocolate dark:border-retro-cream transition-colors duration-300">
+  <section id="services" class="py-24 px-6 bg-white dark:bg-[#3E241A] relative border-t-2 border-b-2 border-retro-pink dark:border-retro-pink transition-colors duration-300">
     <div class="max-w-7xl mx-auto">
       <div class="text-center mb-16">
         <h2 class="text-5xl md:text-6xl text-retro-chocolate dark:text-retro-cream mb-4 drop-shadow-sm transition-colors">Nos Prestations</h2>
