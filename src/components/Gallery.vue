@@ -1,10 +1,12 @@
 <script setup lang="ts">
 const images = [
-  { url: 'https://images.unsplash.com/photo-1521590832169-ae7593fb82cf?q=80&w=800&auto=format&fit=crop', alt: 'Vintage Salon Interior', class: 'md:col-span-2 md:row-span-2' },
+  { url: 'https://images.unsplash.com/photo-1611173622933-91942d394b04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Vintage Salon Interior', class: 'md:col-span-2 md:row-span-2' },
   { url: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=800&auto=format&fit=crop', alt: 'Grooming Dog', class: 'md:col-span-1 md:row-span-1' },
-  { url: 'https://images.unsplash.com/photo-1503951914875-befbb6491842?q=80&w=800&auto=format&fit=crop', alt: 'Barber Interpretation', class: 'md:col-span-1 md:row-span-1' },
+  { url: 'https://images.unsplash.com/photo-1531719045252-d9721d0d1ba8?q=80&w=1167&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Barber Interpretation', class: 'md:col-span-1 md:row-span-1' },
   { url: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop', alt: 'Styling Hair', class: 'md:col-span-1 md:row-span-2' },
   { url: 'https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=800&auto=format&fit=crop', alt: 'Happy Dog', class: 'md:col-span-1 md:row-span-1' },
+  { url: 'https://images.unsplash.com/photo-1617650927620-7fa98f5c9d5e?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Retro Tools', class: 'md:col-span-2 md:row-span-1' },
+  { url: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=800&auto=format&fit=crop', alt: 'Dog in Towel', class: 'md:col-span-1 md:row-span-1' },
 ];
 </script>
 

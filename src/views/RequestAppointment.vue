@@ -140,19 +140,21 @@ const isFormValid = computed(() => {
             :href="isFormValid ? mailtoLink : undefined"
             @click="!isFormValid && $event.preventDefault()"
             :class="[
-              'block w-full font-bold text-xl py-4 rounded-xl border-2 shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] transition-all duration-200 text-center flex items-center justify-center gap-3',
+              'block w-full font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3',
               isFormValid 
                 ? 'bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream hover:shadow-none hover:translate-x-1 hover:translate-y-1 cursor-pointer' 
                 : 'bg-gray-300 dark:bg-gray-700 text-gray-500 border-gray-400 cursor-not-allowed opacity-75 shadow-none'
             ]"
           >
-            <Mail />
-            {{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}
+            <div class="flex items-center gap-3 shrink-0">
+               <Mail />
+            </div>
+            <span>{{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}</span>
           </a>
 
           <a 
             :href="`mailto:${SITE_INFO.email}`"
-            class="block w-full bg-retro-cream dark:bg-retro-chocolate text-retro-chocolate dark:text-retro-cream font-bold text-xl py-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream hover:bg-retro-chocolate/5 dark:hover:bg-retro-cream/5 transition-all duration-200 text-center flex items-center justify-center gap-3"
+            class="block w-full bg-retro-cream dark:bg-retro-chocolate text-retro-chocolate dark:text-retro-cream font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream hover:bg-retro-chocolate/5 dark:hover:bg-retro-cream/5 transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3"
           >
             Mail personnalisé (pour une demande spécifique)
           </a>

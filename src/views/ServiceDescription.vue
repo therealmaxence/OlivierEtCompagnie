@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
-import { ArrowLeft, Calendar } from 'lucide-vue-next';
+import { ArrowLeft, Calendar, Clock } from 'lucide-vue-next';
 import { services } from '../data/services';
 
 const route = useRoute();
@@ -39,7 +39,13 @@ const goBack = () => {
           
           <div>
             <h1 class="font-display text-4xl md:text-6xl text-retro-chocolate dark:text-retro-cream mb-4">{{ service.title }}</h1>
-            <div class="inline-block bg-retro-chocolate dark:bg-retro-cream text-retro-cream dark:text-retro-chocolate font-bold px-4 py-2 rounded-full text-xl">{{ service.price }}</div>
+            <div class="flex items-center gap-3">
+              <span class="text-retro-red dark:text-retro-yellow font-bold text-3xl font-body transition-colors">{{ service.price }}</span>
+              <div class="flex items-center gap-2 text-retro-chocolate/60 dark:text-retro-cream/60 font-body text-lg font-medium italic transition-colors">
+                <Clock :size="20" />
+                <span>{{ service.duration }}</span>
+              </div>
+            </div>
           </div>
         </div>
 
