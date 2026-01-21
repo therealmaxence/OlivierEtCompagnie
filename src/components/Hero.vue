@@ -2,45 +2,54 @@
 import { computed } from 'vue';
 import { SITE_INFO } from '../data/siteInfo';
 
+const resolvePath = (path: string) => {
+  const base = import.meta.env.BASE_URL;
+  // If base ends with slash and path starts with slash, remove one slash
+  if (base.endsWith('/') && path.startsWith('/')) {
+    return base + path.slice(1);
+  }
+  return base + path;
+};
+
 const currentLogo = computed(() => {
   const now = new Date();
   const month = now.getMonth() + 1; // 1-12
   const day = now.getDate();
 
   // 🎂 Birthday (Placeholder: Oct 15)
-  if (month === 10 && day === 15) return '/images_assets/main_icon_birthday.jpg';
+  if (month === 10 && day === 15) return resolvePath('images_assets/main_icon_birthday.jpg');
 
   // 🎄 Christmas (Dec 1 - Dec 31)
-  if (month === 12) return '/images_assets/main_icon_xmas.jpg';
+  if (month === 12) return resolvePath('images_assets/main_icon_xmas.jpg');
 
   // 🎃 Halloween (Oct 20 - Oct 31)
-  if (month === 10 && day >= 20) return '/images_assets/main_icon_halloween.jpg';
+  if (month === 10 && day >= 20) return resolvePath('images_assets/main_icon_halloween.jpg');
 
   // 💘 Valentine (Feb 10 - Feb 14)
-  if (month === 2 && day >= 10 && day <= 14) return '/images_assets/main_icon_valentine.jpg';
+  if (month === 2 && day >= 10 && day <= 14) return resolvePath('images_assets/main_icon_valentine.jpg');
 
   // ☀️ Summer (Jun 21 - Sep 20)
   if ((month === 6 && day >= 21) || (month === 7) || (month === 8) || (month === 9 && day <= 20)) {
-    return '/images_assets/main_icon_summer.jpg';
+    return resolvePath('images_assets/main_icon_summer.jpg');
   }
 
   // 🍂 Autumn (Sep 21 - Dec 20)
   if ((month === 9 && day >= 21) || (month === 10) || (month === 11) || (month === 12 && day <= 20)) {
-    return '/images_assets/main_icon_autumn.jpg';
+    return resolvePath('images_assets/main_icon_autumn.jpg');
   }
 
   // ❄️ Winter (Dec 21 - Mar 20)
   if ((month === 12 && day >= 21) || (month === 1) || (month === 2) || (month === 3 && day <= 20)) {
-    return '/images_assets/main_icon_winter.jpg';
+    return resolvePath('images_assets/main_icon_winter.jpg');
   }
 
   // 🌸 Spring (Mar 21 - Jun 20)
   if ((month === 3 && day >= 21) || (month === 4) || (month === 5) || (month === 6 && day <= 20)) {
-    return '/images_assets/main_icon_spring.jpg';
+    return resolvePath('images_assets/main_icon_spring.jpg');
   }
 
   // Default
-  return '/images_assets/main_icon.jpg';
+  return resolvePath('images_assets/main_icon.jpg');
 });
 </script>
 
