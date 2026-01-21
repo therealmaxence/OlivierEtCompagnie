@@ -1,0 +1,24 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+:root {
+  --color-cream: #FDF5E6;
+  --color-chocolate: #4B2C20;
+  --color-yellow: #EAB308;
+  --color-red: #991B1B;
+}
+
+@layer base {
+  body {
+    @apply bg-retro-cream text-retro-chocolate font-body antialiased transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}

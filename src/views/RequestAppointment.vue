@@ -1,0 +1,156 @@
+<script setup lang="ts">
+import { ref, computed, onMounted } from 'vue';
+import { useRoute } from 'vue-router';
+import { Mail, User, Dog, Phone } from 'lucide-vue-next';
+import { SITE_INFO } from '../data/siteInfo';
+
+const route = useRoute();
+
+const form = ref({
+  clientName: '',
+  clientPhone: '',
+  dogName: '',
+  dogBreed: '',
+  serviceDog: '',
+  message: '',
+  preferredDates: ''
+});
+
+onMounted(() => {
+  if (route.query.service) {
+    form.value.serviceDog = route.query.service as string;
+  }
+});
+
+const subject = computed(() => {
+  return `Demande de RDV Toilettage - ${form.value.dogName} (${form.value.dogBreed})`;
+});
+
+const body = computed(() => {
+  let text = `Bonjour,\n\nJe souhaiterais prendre rendez-vous chez ${SITE_INFO.name}.\n\n`;
+  
+  text += `👤 CONTACT\nNom: ${form.value.clientName}\nTéléphone: ${form.value.clientPhone}\n\n`;
+
+  text += `🐕 CHIEN\nNom: ${form.value.dogName}\nRace: ${form.value.dogBreed}\nService souhaité: ${form.value.serviceDog}\n\n`;
+
+  text += `📅 DISPONIBILITÉS\n${form.value.preferredDates}\n\n`;
+  
+  if (form.value.message) {
+    text += `📝 MESSAGE\n${form.value.message}\n\n`;
+  }
+
+  return encodeURIComponent(text);
+});
+
+const mailtoLink = computed(() => {
+  return `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(subject.value)}&body=${body.value}`;
+});
+</script>
+
+<template>
+  <div class="pt-24 pb-16 px-4 md:px-12 max-w-4xl mx-auto min-h-[80vh]">
+    <div class="text-center mb-12">
+      <h1 class="font-display text-4xl md:text-5xl text-retro-chocolate dark:text-retro-cream mb-4 transition-colors">Demander un Rendez-vous</h1>
+      <div class="w-24 h-1 bg-retro-red dark:bg-retro-yellow mx-auto rounded-full mb-6"></div>
+      <p class="font-body text-retro-chocolate/80 dark:text-retro-cream/80 text-lg transition-colors">Remplissez ce formulaire pour pré-remplir votre demande par email.</p>
+    </div>
+
+    <!-- Direct Phone Contact -->
+    <div class="mb-12 flex justify-center">
+      <a :href="`tel:${SITE_INFO.phoneCompact}`" class="bg-retro-chocolate dark:bg-retro-cream text-retro-cream dark:text-retro-chocolate py-4 px-8 rounded-full border-2 border-retro-chocolate dark:border-retro-cream flex items-center gap-3 shadow-[4px_4px_0px_0px_#EAB308] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 group">
+        <Phone :size="24" class="group-hover:rotate-12 transition-transform" />
+        <div class="text-left leading-tight">
+          <div class="font-display text-lg">Nous appeler directement</div>
+          <div class="font-body text-sm opacity-90">{{ SITE_INFO.phone }}</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Form -->
+    <div class="bg-white/50 dark:bg-black/20 backdrop-blur-sm border-2 border-retro-chocolate dark:border-retro-cream rounded-2xl p-6 md:p-10 shadow-neo dark:shadow-[6px_6px_0px_0px_#FDF5E6]">
+      <form @submit.prevent class="space-y-8">
+        
+        <!-- Client Info -->
+        <div class="space-y-4">
+          <h3 class="font-display text-2xl text-retro-chocolate dark:text-retro-cream flex items-center gap-2 transition-colors">
+            <User class="text-retro-red dark:text-retro-yellow" /> Mes Coordonnées
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Votre Nom</label>
+              <input v-model="form.clientName" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Jean Dupont">
+            </div>
+            <div class="space-y-2">
+              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Téléphone</label>
+              <input v-model="form.clientPhone" type="tel" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="06 12 34 56 78">
+            </div>
+          </div>
+        </div>
+
+        <!-- Dog Info -->
+        <div class="space-y-4 pt-4 border-t border-retro-chocolate/10 dark:border-retro-cream/10 animate-fade-in">
+          <h3 class="font-display text-2xl text-retro-chocolate dark:text-retro-cream flex items-center gap-2 transition-colors">
+            <Dog class="text-retro-red dark:text-retro-yellow" /> Informations du Chien
+          </h3>
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Nom du chien</label>
+              <input v-model="form.dogName" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Médor">
+            </div>
+            <div class="space-y-2">
+              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Race du chien</label>
+              <input v-model="form.dogBreed" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Caniche, Golden Retriever...">
+            </div>
+          </div>
+          <div class="space-y-2">
+            <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Service souhaité</label>
+            <input v-model="form.serviceDog" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Coupe ciseaux, tonte, épilation...">
+          </div>
+        </div>
+
+        <!-- General Info -->
+        <div class="space-y-4 pt-4 border-t border-retro-chocolate/10 dark:border-retro-cream/10">
+          <div class="space-y-2">
+            <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Disponibilités préférées</label>
+            <input v-model="form.preferredDates" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Lundi matin, Jeudi après-midi...">
+          </div>
+
+          <div class="space-y-2">
+            <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Message (Facultatif)</label>
+            <textarea v-model="form.message" rows="3" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Précisions particulières..."></textarea>
+          </div>
+        </div>
+
+        <div class="pt-6 flex flex-col gap-4">
+          <a 
+            :href="mailtoLink"
+            class="block w-full bg-retro-red text-retro-cream font-bold text-xl py-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 text-center flex items-center justify-center gap-3"
+          >
+            <Mail />
+            Envoyer la demande par email
+          </a>
+
+          <a 
+            :href="`mailto:${SITE_INFO.email}`"
+            class="block w-full bg-retro-cream dark:bg-retro-chocolate text-retro-chocolate dark:text-retro-cream font-bold text-xl py-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream hover:bg-retro-chocolate/5 dark:hover:bg-retro-cream/5 transition-all duration-200 text-center flex items-center justify-center gap-3"
+          >
+            Mail personnalisé (pour une demande spécifique)
+          </a>
+          
+          <p class="text-center text-sm text-retro-chocolate/70 dark:text-retro-cream/70">Cela ouvrira votre application de messagerie par défaut.</p>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
