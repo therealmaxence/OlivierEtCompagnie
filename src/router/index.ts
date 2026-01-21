@@ -6,7 +6,7 @@ import RequestAppointment from '../views/RequestAppointment.vue'
 import ServiceDescription from '../views/ServiceDescription.vue'
 
 const router = createRouter({
-    history: createWebHistory(),
+    history: createWebHistory(import.meta.env.BASE_URL),
     routes: [
         {
             path: '/',
