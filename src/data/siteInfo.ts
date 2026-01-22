@@ -1,6 +1,6 @@
 export const SITE_INFO = {
     name: "Olivier & Compagnie",
-    email: "olivieretcompagnie@gmail.com",
+    email: "olivieretcompagnie.contact@gmail.com",
     phone: "+33 1 23 45 67 89",
     phoneCompact: "+33123456789",
     address: "24 Rue du Style, 75000 Paris",
