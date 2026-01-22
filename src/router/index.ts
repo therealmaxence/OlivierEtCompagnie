@@ -2,7 +2,6 @@ import { createRouter, createWebHistory } from 'vue-router'
 import Home from '../views/Home.vue'
 import Horraires from '../views/Horraires.vue'
 import RequestAppointment from '../views/RequestAppointment.vue'
-
 import ServiceDescription from '../views/ServiceDescription.vue'
 
 const router = createRouter({
@@ -10,6 +9,11 @@ const router = createRouter({
     routes: [
         {
             path: '/',
+            name: 'maintenance',
+            component: () => import('../views/Maintenance.vue')
+        },
+        {
+            path: '/preview-home',
             name: 'home',
             component: Home
         },
