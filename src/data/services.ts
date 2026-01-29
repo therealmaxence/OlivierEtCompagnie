@@ -1,4 +1,4 @@
-import { Dog, Sparkles } from 'lucide-vue-next';
+import { Dog, Sparkles, Rocket } from 'lucide-vue-next';
 import type { Component } from 'vue';
 
 export interface Service {
@@ -29,6 +29,16 @@ export const services: Service[] = [
         title: "Bain & Soin Soyeux",
         price: "60€",
         duration: "60 minutes",
+        shortDescription: "Bain relaxant, masque hydratant et démêlage en profondeur.",
+        longDescription: "Un moment de pure détente pour votre chien. Ce soin complet comprend un bain relaxant avec des produits adaptés au pH de la peau de votre chien, un masque hydratant pour nourrir le poil en profondeur, et un démêlage méticuleux pour éliminer les nœuds sans douleur.",
+        type: 'dog'
+    },
+    {
+        id: 'soin',
+        icon: Rocket,
+        title: "Soin Premium",
+        price: "90€",
+        duration: "90 minutes",
         shortDescription: "Bain relaxant, masque hydratant et démêlage en profondeur.",
         longDescription: "Un moment de pure détente pour votre chien. Ce soin complet comprend un bain relaxant avec des produits adaptés au pH de la peau de votre chien, un masque hydratant pour nourrir le poil en profondeur, et un démêlage méticuleux pour éliminer les nœuds sans douleur.",
         type: 'dog'

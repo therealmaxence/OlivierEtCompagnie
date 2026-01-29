@@ -27,7 +27,7 @@ import { SITE_INFO } from '../data/siteInfo';
         <!-- Funky border shape behind logo -->
         <div class="absolute inset-0 bg-retro-yellow rounded-[3rem] rotate-6 group-hover:rotate-12 transition-transform duration-500 shadow-neo-lg"></div>
         <div class="absolute inset-0 bg-retro-chocolate dark:bg-retro-cream rounded-[3rem] -rotate-3 group-hover:rotate-0 transition-transform duration-500 overflow-hidden border-4 border-retro-chocolate dark:border-retro-cream">
-           <img src="/images_assets/main_icon.jpg" alt="Olivier & Compagnie Logo" class="w-full h-full object-cover transition-all duration-500" />
+           <img src="/images_assets/main_icon.png" alt="Olivier & Compagnie Logo" class="w-full h-full object-cover transition-all duration-500" />
         </div>
       </div>
     </div>

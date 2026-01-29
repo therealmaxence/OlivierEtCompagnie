@@ -11,7 +11,7 @@ const { isDark, toggleTheme } = useTheme();
 
 <template>
   <nav class="sticky top-0 z-50 bg-retro-cream/95 dark:bg-retro-chocolate/95 backdrop-blur-md border-b-2 border-retro-chocolate dark:border-retro-cream py-4 px-6 md:px-12 flex justify-between items-center shadow-[0_6px_0_0_#4B2C20] dark:shadow-[0_6px_0_0_#FDF5E6] transition-all duration-300">
-    <div class="flex items-center gap-3 group cursor-pointer" @click="$router.push('/')">
+    <div class="flex items-center gap-3 group cursor-pointer" @click="$router.push('/preview-home')">
       <div class="bg-retro-chocolate dark:bg-retro-cream text-retro-cream dark:text-retro-chocolate p-2 rounded-full border-2 border-retro-chocolate dark:border-retro-cream transform group-hover:rotate-12 transition-transform duration-300">
         <Scissors :size="24" />
       </div>
@@ -20,10 +20,10 @@ const { isDark, toggleTheme } = useTheme();
 
     <!-- Desktop Menu -->
     <div class="hidden md:flex items-center gap-8 font-body font-semibold text-retro-chocolate dark:text-retro-cream">
-      <router-link to="/#services" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Services</router-link>
-      <router-link to="/#gallery" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Galerie</router-link>
+      <router-link to="/preview-home#services" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Services</router-link>
+      <router-link to="/preview-home#gallery" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Galerie</router-link>
       <router-link to="/horraires" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle" active-class="text-retro-red dark:text-retro-yellow animate-pulse">Horraires</router-link>
-      <router-link to="/#contact" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Contact</router-link>
+      <router-link to="/preview-home#contact" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Contact</router-link>
     </div>
 
     <div class="hidden md:flex items-center gap-4">

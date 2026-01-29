@@ -16,40 +16,41 @@ const currentLogo = computed(() => {
   const month = now.getMonth() + 1; // 1-12
   const day = now.getDate();
 
+
   // 🎂 Birthday (Placeholder: Oct 15)
-  if (month === 10 && day === 15) return resolvePath('images_assets/main_icon_birthday.jpg');
+  if (month === 10 && day === 15) return resolvePath('images_assets/main_icon_birthday.png');
 
   // 🎄 Christmas (Dec 1 - Dec 31)
-  if (month === 12) return resolvePath('images_assets/main_icon_xmas.jpg');
+  if (month === 12) return resolvePath('images_assets/main_icon_xmas.png');
 
   // 🎃 Halloween (Oct 20 - Oct 31)
-  if (month === 10 && day >= 20) return resolvePath('images_assets/main_icon_halloween.jpg');
+  if (month === 10 && day >= 20) return resolvePath('images_assets/main_icon_halloween.png');
 
   // 💘 Valentine (Feb 10 - Feb 14)
-  if (month === 2 && day >= 10 && day <= 14) return resolvePath('images_assets/main_icon_valentine.jpg');
+  if (month === 2 && day >= 10 && day <= 14) return resolvePath('images_assets/main_icon_valentine.png');
 
   // ☀️ Summer (Jun 21 - Sep 20)
   if ((month === 6 && day >= 21) || (month === 7) || (month === 8) || (month === 9 && day <= 20)) {
-    return resolvePath('images_assets/main_icon_summer.jpg');
+    return resolvePath('images_assets/main_icon_summer.png');
   }
 
   // 🍂 Autumn (Sep 21 - Dec 20)
   if ((month === 9 && day >= 21) || (month === 10) || (month === 11) || (month === 12 && day <= 20)) {
-    return resolvePath('images_assets/main_icon_autumn.jpg');
+    return resolvePath('images_assets/main_icon_autumn.png');
   }
 
   // ❄️ Winter (Dec 21 - Mar 20)
   if ((month === 12 && day >= 21) || (month === 1) || (month === 2) || (month === 3 && day <= 20)) {
-    return resolvePath('images_assets/main_icon_winter.jpg');
+    return resolvePath('images_assets/main_icon_winter.png');
   }
 
   // 🌸 Spring (Mar 21 - Jun 20)
   if ((month === 3 && day >= 21) || (month === 4) || (month === 5) || (month === 6 && day <= 20)) {
-    return resolvePath('images_assets/main_icon_spring.jpg');
+    return resolvePath('images_assets/main_icon_spring.png');
   }
 
   // Default
-  return resolvePath('images_assets/main_icon.jpg');
+  return resolvePath('images_assets/main_icon.png');
 });
 </script>
 
