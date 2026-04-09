@@ -28,7 +28,7 @@ const emit = defineEmits<{
 
         <nav class="flex flex-col gap-8 items-center text-center">
           <router-link 
-            to="/preview-home#services" 
+            to="/#services" 
             @click="emit('close')"
             class="font-display text-3xl text-retro-chocolate dark:text-retro-cream hover:text-retro-red dark:hover:text-retro-yellow transition-colors"
           >
@@ -36,7 +36,7 @@ const emit = defineEmits<{
           </router-link>
           
           <router-link 
-            to="/preview-home#gallery" 
+            to="/#gallery" 
             @click="emit('close')"
             class="font-display text-3xl text-retro-chocolate dark:text-retro-cream hover:text-retro-red dark:hover:text-retro-yellow transition-colors"
           >
@@ -53,7 +53,7 @@ const emit = defineEmits<{
           </router-link>
           
           <router-link 
-            to="/preview-home#contact" 
+            to="/#contact" 
             @click="emit('close')"
             class="font-display text-3xl text-retro-chocolate dark:text-retro-cream hover:text-retro-red dark:hover:text-retro-yellow transition-colors"
           >

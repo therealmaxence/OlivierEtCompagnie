@@ -21,14 +21,14 @@ import { SITE_INFO } from '../data/siteInfo';
       </h2>
 
       <div class="space-y-6 text-xl text-retro-chocolate/80 dark:text-retro-cream/80 font-body leading-relaxed md:px-12">
-        <p>
-          Bienvenue chez <span class="font-bold text-retro-chocolate dark:text-retro-cream">{{ SITE_INFO.name }}</span>, votre salon de toilettage canin d'exception au cœur de Paris.
+        <p class="font-display text-2xl md:text-3xl font-bold mb-4 text-retro-chocolate dark:text-retro-cream">
+          Passion, douceur et complicité : l’histoire d’{{ SITE_INFO.name }}
         </p>
         <p>
-          Parce que votre fidèle compagnon mérite le meilleur, nous avons créé un espace dédié à son bien-être et à son style. Ici, chaque chien est choyé avec des soins sur-mesure, des coupes aux ciseaux précises et des produits respectueux de sa peau.
+          Bienvenue dans mon univers ! Je m’appelle Olivier, et après avoir longtemps mûri ce projet, j’ai décidé de transformer ma passion pour les animaux en un lieu unique à Culoz. 🐾
         </p>
         <p>
-          Dans une ambiance <span class="italic">seventies</span> chaleureuse et élégante, nous offrons à votre chien une expérience de toilettage haut de gamme, alliant savoir-faire artisanal et douceur absolue.
+          Pourquoi {{ SITE_INFO.name }} ? Parce que pour moi, chaque chien ou chat n’est pas qu'un client, c’est un compagnon qui mérite toute mon attention. Mon approche est simple : prendre le temps. Pas de stress, pas de précipitation, juste un moment de bien-être dans une ambiance joyeuse et colorée. 🌈
         </p>
       </div>
 

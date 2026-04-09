@@ -1,4 +1,4 @@
-import { Dog, Sparkles, Rocket } from 'lucide-vue-next';
+import { Dog, Sparkles, Scissors, Bug } from 'lucide-vue-next';
 import type { Component } from 'vue';
 
 export interface Service {
@@ -14,33 +14,63 @@ export interface Service {
 
 export const services: Service[] = [
     {
-        id: 'coupe-ciseaux-canin',
+        id: 'cocker-springer',
+        icon: Scissors,
+        title: "Cocker / Springer",
+        price: "Dès 65€",
+        duration: "Sur rendez-vous",
+        shortDescription: "Épilation ou coupe ciseaux spécifique.",
+        longDescription: "Prestation technique spécifique aux Cockers et Springers, comprenant l'épilation ou la coupe aux ciseaux adaptée aux besoins de leur pelage.",
+        type: 'dog'
+    },
+    {
+        id: 'spitz-nordique',
         icon: Dog,
-        title: "Coupe Ciseaux Canin",
-        price: "45€",
-        duration: "30 minutes",
-        shortDescription: "Une coupe aux ciseaux pour sublimer le pelage de votre compagnon avec douceur.",
-        longDescription: "Offrez à votre compagnon une coupe d'exception entièrement réalisée aux ciseaux. Idéale pour les races à poils longs ou mi-longs, cette technique respecte la structure du poil et offre un rendu naturel et élégant. Inclut un bain, un séchage doux et une coupe des griffes.",
+        title: "Spitz / Type Nordique",
+        price: "Dès 60€",
+        duration: "Sur rendez-vous",
+        shortDescription: "Débourrage spécifique du sous-poil.",
+        longDescription: "Soin particulier pour les Spitz et chiens de type nordique. Séparation et aération du pelage par un débourrage minutieux, tout en respectant leur sous-poil.",
         type: 'dog'
     },
     {
-        id: 'bain-soin',
+        id: 'coupe-griffes',
         icon: Sparkles,
-        title: "Bain & Soin Soyeux",
-        price: "60€",
-        duration: "60 minutes",
-        shortDescription: "Bain relaxant, masque hydratant et démêlage en profondeur.",
-        longDescription: "Un moment de pure détente pour votre chien. Ce soin complet comprend un bain relaxant avec des produits adaptés au pH de la peau de votre chien, un masque hydratant pour nourrir le poil en profondeur, et un démêlage méticuleux pour éliminer les nœuds sans douleur.",
+        title: "Coupe de griffes",
+        price: "10€",
+        duration: "Rapide",
+        shortDescription: "Comprend le soin des coussinets.",
+        longDescription: "Pour le confort de sa marche, cette prestation inclut la coupe de ses griffes ainsi qu'un baume soin appliqué sur ses coussinets.",
         type: 'dog'
     },
     {
-        id: 'soin',
-        icon: Rocket,
-        title: "Soin Premium",
-        price: "90€",
-        duration: "90 minutes",
-        shortDescription: "Bain relaxant, masque hydratant et démêlage en profondeur.",
-        longDescription: "Un moment de pure détente pour votre chien. Ce soin complet comprend un bain relaxant avec des produits adaptés au pH de la peau de votre chien, un masque hydratant pour nourrir le poil en profondeur, et un démêlage méticuleux pour éliminer les nœuds sans douleur.",
+        id: 'soin-visage',
+        icon: Sparkles,
+        title: "Soin du visage",
+        price: "12€",
+        duration: "Rapide",
+        shortDescription: "Nettoyage des yeux et des oreilles.",
+        longDescription: "Le soin idéal entre deux bains pour rafraichir son visage, il nettoie en douceur le contour des yeux et le conduit de ses oreilles.",
         type: 'dog'
     },
+    {
+        id: 'demelage-complexe',
+        icon: Dog,
+        title: "Démêlage complexe",
+        price: "15€",
+        duration: "+30 min supp.",
+        shortDescription: "Si de nombreux nœuds sont présents.",
+        longDescription: "Un démêlage difficile demande du temps et de la patience pour ne pas heurter le chien. Ce forfait supplémentaire correspond à 30 minutes de travail.",
+        type: 'dog'
+    },
+    {
+        id: 'supplement-parasites',
+        icon: Bug,
+        title: "Supplément parasites",
+        price: "7€",
+        duration: "-",
+        shortDescription: "Shampoing + désinfection du salon.",
+        longDescription: "En cas de visite surprise de puces ou de tiques : traitement complet du chien (shampoing anti-parasites) ainsi que la désinfection nécessaire du salon.",
+        type: 'dog'
+    }
 ];

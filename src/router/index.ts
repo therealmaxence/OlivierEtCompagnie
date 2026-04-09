@@ -9,11 +9,6 @@ const router = createRouter({
     routes: [
         {
             path: '/',
-            name: 'maintenance',
-            component: () => import('../views/Maintenance.vue')
-        },
-        {
-            path: '/preview-home',
             name: 'home',
             component: Home
         },
