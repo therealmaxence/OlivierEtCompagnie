@@ -12,10 +12,9 @@ import { Droplets, Settings2, Scissors, Flag } from 'lucide-vue-next';
         
         <div class="max-w-4xl mx-auto font-body text-retro-chocolate dark:text-retro-cream transition-colors text-center">
           <div class="inline-flex items-center justify-center gap-3 text-2xl md:text-3xl font-display mb-4">
-            <Flag :size="32" class="fill-retro-red text-retro-red dark:fill-retro-red" />
             <h3 class="uppercase tracking-wide">Exceptions / Races Techniques (voir ci-dessous)</h3>
           </div>
-          <div class="space-y-2 text-lg md:text-xl font-medium opacity-90 uppercase">
+          <div class="space-y-2 text-lg md:text-l font-medium opacity-90 uppercase">
             <p>
               COCKER / SPRINGER : ÉPILATION OU COUPE CISEAUX SPÉCIFIQUE. 
               <span class="font-bold ml-1">À PARTIR DE 65 €</span>

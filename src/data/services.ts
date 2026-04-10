@@ -1,4 +1,4 @@
-import { Dog, Sparkles, Scissors, Bug } from 'lucide-vue-next';
+import { Dog, Sparkles, Scissors, Cat, Bug } from 'lucide-vue-next';
 import type { Component } from 'vue';
 
 export interface Service {
@@ -25,7 +25,7 @@ export const services: Service[] = [
     },
     {
         id: 'spitz-nordique',
-        icon: Dog,
+        icon: Scissors,
         title: "Spitz / Type Nordique",
         price: "Dès 60€",
         duration: "Sur rendez-vous",
@@ -35,7 +35,7 @@ export const services: Service[] = [
     },
     {
         id: 'coupe-griffes',
-        icon: Sparkles,
+        icon: Cat,
         title: "Coupe de griffes",
         price: "10€",
         duration: "Rapide",
