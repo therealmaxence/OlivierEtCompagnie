@@ -21,9 +21,9 @@ import { SITE_INFO } from '../data/siteInfo';
       </h2>
 
       <div class="space-y-6 text-xl text-retro-chocolate/80 dark:text-retro-cream/80 font-body leading-relaxed md:px-12">
-        <p class="font-display text-2xl md:text-3xl font-bold mb-4 text-retro-chocolate dark:text-retro-cream">
+        <h3 class="font-display text-2xl md:text-3xl font-bold mb-4 text-retro-chocolate dark:text-retro-cream">
           Passion, douceur et complicité : l’histoire d’{{ SITE_INFO.name }}
-        </p>
+        </h3>
         <p>
           Bienvenue dans mon univers ! Je m’appelle Olivier, et après avoir longtemps mûri ce projet, j’ai décidé de transformer ma passion pour les animaux en un lieu unique à Culoz. 🐾
         </p>

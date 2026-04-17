@@ -84,10 +84,10 @@ const currentLogo = computed(() => {
         Olivier <br class="md:hidden" /> <span class="text-retro-red dark:text-retro-yellow font-serif italic mx-2">&</span> Compagnie
       </h1>
       
-      <p class="text-xl md:text-3xl font-body text-retro-chocolate/90 dark:text-retro-cream/90 max-w-3xl mx-auto mb-14 font-medium tracking-wide transition-colors">
-        Salon de Toilettage Canin <br>
+      <h2 class="text-xl md:text-3xl font-body text-retro-chocolate/90 dark:text-retro-cream/90 max-w-3xl mx-auto mb-14 font-medium tracking-wide transition-colors">
+        Salon de Toilettage Canin à Culoz <br>
         <span class="inline-block mt-2 px-4 py-1 bg-retro-red text-retro-cream -rotate-1 text-lg md:text-xl rounded-lg shadow-sm">Ambiance 70s • Soins d'exception</span>
-      </p>
+      </h2>
 
       <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
         <a href="#services" class="bg-retro-yellow text-retro-chocolate font-bold text-xl py-5 px-12 rounded-full border-2 border-retro-chocolate shadow-neo dark:shadow-[6px_6px_0px_0px_#FDF5E6] transition-all duration-200 hover:shadow-none dark:hover:shadow-none hover:translate-x-1 hover:translate-y-1">

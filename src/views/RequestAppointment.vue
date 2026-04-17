@@ -45,9 +45,24 @@ const body = computed(() => {
 const mailtoLink = computed(() => {
   return `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(subject.value)}&body=${body.value}`;
 });
+
 const isFormValid = computed(() => {
   return form.value.clientName.trim().length > 0 && form.value.clientPhone.trim().length > 0;
 });
+
+const isGeneratingEmail = ref(false);
+
+const handleEmailClick = (e: Event) => {
+  if (!isFormValid.value) {
+    e.preventDefault();
+    return;
+  }
+  isGeneratingEmail.value = true;
+  // Reset after 3 seconds so the button becomes clickable again if needed
+  setTimeout(() => {
+    isGeneratingEmail.value = false;
+  }, 20000);
+};
 </script>
 
 <template>
@@ -148,19 +163,29 @@ const isFormValid = computed(() => {
 
         <div class="pt-6 flex flex-col gap-4">
           <a 
-            :href="isFormValid ? mailtoLink : undefined"
-            @click="!isFormValid && $event.preventDefault()"
+            :href="(isFormValid && !isGeneratingEmail) ? mailtoLink : undefined"
+            @click="handleEmailClick"
             :class="[
-              'block w-full font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3',
-              isFormValid 
-                ? 'bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream hover:shadow-none hover:translate-x-1 hover:translate-y-1 cursor-pointer' 
-                : 'bg-gray-300 dark:bg-gray-700 text-gray-500 border-gray-400 cursor-not-allowed opacity-75 shadow-none'
+              'block w-full font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3',
+              isGeneratingEmail
+                ? 'pointer-events-none opacity-80 cursor-wait bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream shadow-none translate-x-1 translate-y-1'
+                : isFormValid 
+                  ? 'bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] hover:shadow-none hover:translate-x-1 hover:translate-y-1 cursor-pointer' 
+                  : 'bg-gray-300 dark:bg-gray-700 text-gray-500 border-gray-400 cursor-not-allowed opacity-75 shadow-none'
             ]"
           >
             <div class="flex items-center gap-3 shrink-0">
-               <Mail />
+               <Mail v-if="!isGeneratingEmail" />
             </div>
-            <span>{{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}</span>
+            <span v-if="isGeneratingEmail" class="flex items-center">
+              Création du mail en cours
+              <span class="inline-flex ml-1 w-6 overflow-hidden">
+                <span class="animate-bounce" style="animation-delay: 0ms">.</span>
+                <span class="animate-bounce" style="animation-delay: 150ms">.</span>
+                <span class="animate-bounce" style="animation-delay: 300ms">.</span>
+              </span>
+            </span>
+            <span v-else>{{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}</span>
           </a>
 
           <a 
