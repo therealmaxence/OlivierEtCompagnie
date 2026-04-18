@@ -7,6 +7,6 @@ export const SITE_INFO = {
     instagram: "@olivier_et_cie_culoz",
     instagramUrl: "https://www.instagram.com/olivier_et_cie_culoz",
     facebook: "Olivier & Compagnie",
-    facebookUrl: "https://www.facebook.com/olivieretcompagnie",
+    facebookUrl: "https://www.facebook.com/61575399371106",
     copyright: "Olivier & Compagnie"
 };

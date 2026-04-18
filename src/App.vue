@@ -1,8 +1,13 @@
 <script setup lang="ts">
+import { computed } from 'vue';
+import { useRoute } from 'vue-router';
 import Navbar from './components/Navbar.vue';
 import Footer from './components/Footer.vue';
 import BackToTop from './components/BackToTop.vue';
 import Flower from './components/Flower.vue';
+
+const route = useRoute();
+const isMaintenance = computed(() => route.name === 'maintenance');
 </script>
 
 <template>
@@ -23,12 +28,12 @@ import Flower from './components/Flower.vue';
 
     <!-- Main Content Layer -->
     <div class="relative z-10 flex flex-col min-h-screen">
-      <Navbar />
+      <Navbar v-if="!isMaintenance" />
       <main class="flex-grow">
         <router-view />
       </main>
-      <Footer />
-      <BackToTop />
+      <Footer v-if="!isMaintenance" />
+      <BackToTop v-if="!isMaintenance" />
     </div>
 
   </div>

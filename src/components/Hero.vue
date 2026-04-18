@@ -11,6 +11,8 @@ const resolvePath = (path: string) => {
   return base + path;
 };
 
+const originalLogoPath = resolvePath('images_assets/main_icon.png');
+
 const currentLogo = computed(() => {
   const now = new Date();
   const month = now.getMonth() + 1; // 1-12
@@ -50,7 +52,7 @@ const currentLogo = computed(() => {
   }
 
   // Default
-  return resolvePath('images_assets/main_icon.png');
+  return originalLogoPath;
 });
 </script>
 
@@ -76,7 +78,8 @@ const currentLogo = computed(() => {
         <!-- Funky border shape behind logo -->
         <div class="absolute inset-0 bg-retro-yellow rounded-[3rem] rotate-6 group-hover:rotate-12 transition-transform duration-500 shadow-neo-lg"></div>
         <div class="absolute inset-0 bg-retro-chocolate dark:bg-retro-cream rounded-[3rem] -rotate-3 group-hover:rotate-0 transition-transform duration-500 overflow-hidden border-4 border-retro-chocolate dark:border-retro-cream">
-           <img :src="currentLogo" :alt="`Logo ${SITE_INFO.name}`" class="w-full h-full object-cover transition-all duration-500" />
+           <img :src="currentLogo" :alt="`Logo ${SITE_INFO.name}`" class="absolute inset-0 w-full h-full object-cover" />
+           <img v-if="currentLogo !== originalLogoPath" :src="originalLogoPath" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover animate-fade-out-logo pointer-events-none" />
         </div>
       </div>
       
@@ -108,5 +111,13 @@ const currentLogo = computed(() => {
 }
 .animate-fade-in-up {
   animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-out-logo {
+  0%, 40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.animate-fade-out-logo {
+  animation: fade-out-logo 2.5s ease-in-out forwards;
 }
 </style>

@@ -3,10 +3,16 @@ import Home from '../views/Home.vue'
 import Horraires from '../views/Horraires.vue'
 import RequestAppointment from '../views/RequestAppointment.vue'
 import ServiceDescription from '../views/ServiceDescription.vue'
+import Maintenance from '../views/Maintenance.vue'
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
     routes: [
+        {
+            path: '/maintenance',
+            name: 'maintenance',
+            component: Maintenance
+        },
         {
             path: '/',
             name: 'home',
@@ -38,5 +44,23 @@ const router = createRouter({
         return { top: 0 }
     }
 })
+
+let isSessionUnlocked = false;
+
+router.beforeEach((to, from, next) => {
+    // Quick unlock via URL
+    if (to.query.pwd === 'olivier') {
+        isSessionUnlocked = true;
+        const newQuery = { ...to.query };
+        delete newQuery.pwd;
+        return next({ path: to.path, query: newQuery, hash: to.hash });
+    }
+
+    if (!isSessionUnlocked && to.name !== 'maintenance') {
+        return next({ name: 'maintenance' });
+    }
+
+    next();
+});
 
 export default router
