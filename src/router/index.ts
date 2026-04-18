@@ -47,7 +47,7 @@ const router = createRouter({
 
 let isSessionUnlocked = false;
 
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, _from, next) => {
     // Quick unlock via URL
     if (to.query.pwd === 'olivier') {
         isSessionUnlocked = true;

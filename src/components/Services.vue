@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import ServiceCard from './ServiceCard.vue';
 import { services } from '../data/services';
-import { Droplets, Settings2, Scissors, Flag } from 'lucide-vue-next';
+import { Droplets, Settings2, Scissors } from 'lucide-vue-next';
 </script>
 
 <template>
