@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { type Component } from 'vue';
+import { Clock } from 'lucide-vue-next';
 
 defineProps<{
   id: string;
   title: string;
   price: string;
+  duration: string;
   shortDescription: string;
   icon: Component;
 }>();
@@ -25,7 +27,13 @@ defineProps<{
     </div>
     
     <h3 class="font-display text-2xl text-retro-chocolate dark:text-retro-cream mb-2 z-10 tracking-wide transition-colors">{{ title }}</h3>
-    <div class="text-retro-red dark:text-retro-yellow font-bold text-xl mb-4 z-10 font-body transition-colors">{{ price }}</div>
+    <div class="flex items-center gap-2 mb-4 z-10">
+      <span class="text-retro-red dark:text-retro-yellow font-bold text-2xl font-body transition-colors">{{ price }}</span>
+      <div class="flex items-center gap-1 text-retro-chocolate/60 dark:text-retro-cream/60 font-body text-sm font-medium italic transition-colors">
+        <Clock :size="14" />
+        <span>{{ duration }}</span>
+      </div>
+    </div>
     <p class="text-retro-chocolate/80 dark:text-retro-cream/80 font-body z-10 leading-relaxed transition-colors">{{ shortDescription }}</p>
   </router-link>
 </template>

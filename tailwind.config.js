@@ -18,7 +18,7 @@ export default {
                 }
             },
             fontFamily: {
-                display: ['"Abril Fatface"', 'cursive'],
+                display: ['"Passion One"', 'cursive'],
                 body: ['Montserrat', 'sans-serif'],
             },
             borderRadius: {

@@ -12,14 +12,14 @@ import { SITE_INFO } from '../data/siteInfo';
         
         <div class="space-y-8 font-body text-lg text-retro-chocolate dark:text-retro-cream">
           <a :href="`tel:${SITE_INFO.phoneCompact}`" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
-             <div class="w-12 h-12 bg-retro-yellow dark:bg-retro-chocolate dark:text-retro-yellow rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-cream group-hover:shadow-[2px_2px_0px_0px_#4B2C20] dark:group-hover:shadow-[2px_2px_0px_0px_#FDF5E6] transition-shadow">
+             <div class="w-12 h-12 shrink-0 bg-retro-yellow dark:bg-retro-chocolate dark:text-retro-yellow rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-cream group-hover:shadow-[2px_2px_0px_0px_#4B2C20] dark:group-hover:shadow-[2px_2px_0px_0px_#FDF5E6] transition-shadow">
                <Phone :size="20" />
              </div>
              <span class="font-semibold">{{ SITE_INFO.phone }}</span>
           </a>
 
           <a :href="`mailto:${SITE_INFO.email}`" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
-             <div class="w-12 h-12 bg-retro-red dark:bg-retro-chocolate dark:text-retro-red rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-cream text-retro-cream group-hover:shadow-[2px_2px_0px_0px_#4B2C20] dark:group-hover:shadow-[2px_2px_0px_0px_#FDF5E6] transition-shadow">
+             <div class="w-12 h-12 shrink-0 bg-retro-red dark:bg-retro-chocolate dark:text-retro-red rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-cream text-retro-cream group-hover:shadow-[2px_2px_0px_0px_#4B2C20] dark:group-hover:shadow-[2px_2px_0px_0px_#FDF5E6] transition-shadow">
                <Mail :size="20" />
              </div>
              <span class="font-semibold md:hidden">{{ SITE_INFO.email.substring(0, 14) }}...</span>
@@ -27,7 +27,7 @@ import { SITE_INFO } from '../data/siteInfo';
           </a>
           
           <a :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_INFO.address)}`" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
-             <div class="w-12 h-12 bg-retro-chocolate dark:bg-retro-cream rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-chocolate text-retro-cream dark:text-retro-chocolate group-hover:shadow-[2px_2px_0px_0px_#EAB308] transition-shadow">
+             <div class="w-12 h-12 shrink-0 bg-retro-chocolate dark:bg-retro-cream rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-chocolate text-retro-cream dark:text-retro-chocolate group-hover:shadow-[2px_2px_0px_0px_#EAB308] transition-shadow">
                <MapPin :size="20" />
              </div>
              <span class="font-semibold">{{ SITE_INFO.address }}</span>
@@ -41,7 +41,7 @@ import { SITE_INFO } from '../data/siteInfo';
         <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#FDF5E6 2px, transparent 2px); background-size: 20px 20px;"></div>
         
         <h3 class="text-3xl md:text-4xl font-display mb-2 relative z-10">Le Social Club</h3>
-        <p class="font-body mb-10 opacity-80 relative z-10">Suivez nos aventures canines & capillaires</p>
+        <p class="font-body mb-10 opacity-80 relative z-10">Suivez nos aventures canines sur Instagram et Facebook</p>
         
         <div class="flex gap-6 relative z-10">
           <a :href="SITE_INFO.instagramUrl" target="_blank" rel="noopener noreferrer" class="bg-retro-yellow text-retro-chocolate p-4 rounded-full border-2 border-retro-cream hover:scale-110 hover:-rotate-6 transition-transform duration-300 shadow-[4px_4px_0px_0px_#FDF5E6]">

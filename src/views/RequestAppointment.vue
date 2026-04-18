@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
-import { Mail, User, Dog, Phone } from 'lucide-vue-next';
+import { Mail, User, Dog, Phone, Scissors } from 'lucide-vue-next';
 import { SITE_INFO } from '../data/siteInfo';
 
 const route = useRoute();
@@ -45,9 +45,23 @@ const body = computed(() => {
 const mailtoLink = computed(() => {
   return `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(subject.value)}&body=${body.value}`;
 });
+
 const isFormValid = computed(() => {
   return form.value.clientName.trim().length > 0 && form.value.clientPhone.trim().length > 0;
 });
+
+const isGeneratingEmail = ref(false);
+
+const handleEmailClick = (e: Event) => {
+  if (!isFormValid.value) {
+    e.preventDefault();
+    return;
+  }
+  isGeneratingEmail.value = true;
+  setTimeout(() => {
+    isGeneratingEmail.value = false;
+  }, 20000);
+};
 </script>
 
 <template>
@@ -55,19 +69,30 @@ const isFormValid = computed(() => {
     <div class="text-center mb-12">
       <h1 class="font-display text-4xl md:text-5xl text-retro-chocolate dark:text-retro-cream mb-4 transition-colors">Demander un Rendez-vous</h1>
       <div class="w-24 h-1 bg-retro-red dark:bg-retro-yellow mx-auto rounded-full mb-6"></div>
-      <p class="font-body text-retro-chocolate/80 dark:text-retro-cream/80 text-lg transition-colors">Remplissez ce formulaire pour pré-remplir votre demande par email.</p>
+      <p class="font-body text-retro-chocolate/80 dark:text-retro-cream/80 text-lg transition-colors">Prenez rendez-vous en nous appelant ou en decouvrant nos servies.</p>
     </div>
 
-    <!-- Direct Phone Contact -->
-    <div class="mb-12 flex justify-center">
-      <a :href="`tel:${SITE_INFO.phoneCompact}`" class="bg-retro-chocolate dark:bg-retro-cream text-retro-cream dark:text-retro-chocolate py-4 px-8 rounded-full border-2 border-retro-chocolate dark:border-retro-cream flex items-center gap-3 shadow-[4px_4px_0px_0px_#EAB308] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 group">
-        <Phone :size="24" class="group-hover:rotate-12 transition-transform" />
+    <!-- Action Buttons -->
+    <div class="mb-12 flex flex-col items-center gap-6">
+      <a :href="`tel:${SITE_INFO.phoneCompact}`" class="w-full max-w-[280px] sm:max-w-xs md:max-w-sm bg-retro-chocolate dark:bg-retro-cream text-retro-cream dark:text-retro-chocolate py-4 px-8 rounded-[2rem] border-2 border-retro-chocolate dark:border-retro-cream flex items-center justify-center gap-3 shadow-[4px_4px_0px_0px_#EAB308] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 group">
+        <Phone :size="24" class="group-hover:rotate-12 transition-transform shrink-0" />
         <div class="text-left leading-tight">
-          <div class="font-display text-lg">Nous appeler directement</div>
+          <div class="font-display text-lg">Nous appeler</div>
           <div class="font-body text-sm opacity-90">{{ SITE_INFO.phone }}</div>
         </div>
       </a>
+
+      <router-link to="/#services" class="w-full max-w-[280px] sm:max-w-xs md:max-w-sm bg-retro-cream dark:bg-retro-chocolate text-retro-chocolate dark:text-retro-cream py-4 px-8 rounded-[2rem] border-2 border-retro-chocolate dark:border-retro-cream flex items-center justify-center gap-3 shadow-[4px_4px_0px_0px_#4B2C20] dark:shadow-[4px_4px_0px_0px_#FDF5E6] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all duration-200 group">
+        <Scissors :size="24" class="group-hover:-rotate-12 transition-transform shrink-0" />
+        <div class="text-left leading-tight">
+          <div class="font-display text-lg">Voir nos services</div>
+          <div class="font-body text-sm opacity-90">Découvrez nos prestations</div>
+        </div>
+      </router-link>
     </div>
+
+    <!-- text -->
+    <p class="font-body text-retro-chocolate/80 dark:text-retro-cream/80 text-lg transition-colors">Ou remplissez ce directement ce formulaire.</p>
 
     <!-- Form -->
     <div class="bg-white/50 dark:bg-black/20 backdrop-blur-sm border-2 border-retro-chocolate dark:border-retro-cream rounded-2xl p-6 md:p-10 shadow-neo dark:shadow-[6px_6px_0px_0px_#FDF5E6]">
@@ -137,22 +162,34 @@ const isFormValid = computed(() => {
 
         <div class="pt-6 flex flex-col gap-4">
           <a 
-            :href="isFormValid ? mailtoLink : undefined"
-            @click="!isFormValid && $event.preventDefault()"
+            :href="(isFormValid && !isGeneratingEmail) ? mailtoLink : undefined"
+            @click="handleEmailClick"
             :class="[
-              'block w-full font-bold text-xl py-4 rounded-xl border-2 shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] transition-all duration-200 text-center flex items-center justify-center gap-3',
-              isFormValid 
-                ? 'bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream hover:shadow-none hover:translate-x-1 hover:translate-y-1 cursor-pointer' 
-                : 'bg-gray-300 dark:bg-gray-700 text-gray-500 border-gray-400 cursor-not-allowed opacity-75 shadow-none'
+              'block w-full font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3',
+              isGeneratingEmail
+                ? 'pointer-events-none opacity-80 cursor-wait bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream shadow-none translate-x-1 translate-y-1'
+                : isFormValid 
+                  ? 'bg-retro-red text-retro-cream border-retro-chocolate dark:border-retro-cream shadow-[6px_6px_0px_0px_#4B2C20] dark:shadow-[6px_6px_0px_0px_#FDF5E6] hover:shadow-none hover:translate-x-1 hover:translate-y-1 cursor-pointer' 
+                  : 'bg-gray-300 dark:bg-gray-700 text-gray-500 border-gray-400 cursor-not-allowed opacity-75 shadow-none'
             ]"
           >
-            <Mail />
-            {{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}
+            <div class="flex items-center gap-3 shrink-0">
+               <Mail v-if="!isGeneratingEmail" />
+            </div>
+            <span v-if="isGeneratingEmail" class="flex items-center">
+              Création du mail en cours
+              <span class="inline-flex ml-1 w-6 overflow-hidden">
+                <span class="animate-bounce" style="animation-delay: 0ms">.</span>
+                <span class="animate-bounce" style="animation-delay: 150ms">.</span>
+                <span class="animate-bounce" style="animation-delay: 300ms">.</span>
+              </span>
+            </span>
+            <span v-else>{{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}</span>
           </a>
 
           <a 
             :href="`mailto:${SITE_INFO.email}`"
-            class="block w-full bg-retro-cream dark:bg-retro-chocolate text-retro-chocolate dark:text-retro-cream font-bold text-xl py-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream hover:bg-retro-chocolate/5 dark:hover:bg-retro-cream/5 transition-all duration-200 text-center flex items-center justify-center gap-3"
+            class="block w-full bg-retro-cream dark:bg-retro-chocolate text-retro-chocolate dark:text-retro-cream font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream hover:bg-retro-chocolate/5 dark:hover:bg-retro-cream/5 transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3"
           >
             Mail personnalisé (pour une demande spécifique)
           </a>

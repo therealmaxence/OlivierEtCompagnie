@@ -2,45 +2,57 @@
 import { computed } from 'vue';
 import { SITE_INFO } from '../data/siteInfo';
 
+const resolvePath = (path: string) => {
+  const base = import.meta.env.BASE_URL;
+  // If base ends with slash and path starts with slash, remove one slash
+  if (base.endsWith('/') && path.startsWith('/')) {
+    return base + path.slice(1);
+  }
+  return base + path;
+};
+
+const originalLogoPath = resolvePath('images_assets/main_icon.png');
+
 const currentLogo = computed(() => {
   const now = new Date();
   const month = now.getMonth() + 1; // 1-12
   const day = now.getDate();
 
+
   // 🎂 Birthday (Placeholder: Oct 15)
-  if (month === 10 && day === 15) return '/images_assets/main_icon_birthday.jpg';
+  if (month === 10 && day === 15) return resolvePath('images_assets/main_icon_birthday.png');
 
   // 🎄 Christmas (Dec 1 - Dec 31)
-  if (month === 12) return '/images_assets/main_icon_xmas.jpg';
+  if (month === 12) return resolvePath('images_assets/main_icon_xmas.png');
 
   // 🎃 Halloween (Oct 20 - Oct 31)
-  if (month === 10 && day >= 20) return '/images_assets/main_icon_halloween.jpg';
+  if (month === 10 && day >= 20) return resolvePath('images_assets/main_icon_halloween.png');
 
   // 💘 Valentine (Feb 10 - Feb 14)
-  if (month === 2 && day >= 10 && day <= 14) return '/images_assets/main_icon_valentine.jpg';
+  if (month === 2 && day >= 10 && day <= 14) return resolvePath('images_assets/main_icon_valentine.png');
 
   // ☀️ Summer (Jun 21 - Sep 20)
   if ((month === 6 && day >= 21) || (month === 7) || (month === 8) || (month === 9 && day <= 20)) {
-    return '/images_assets/main_icon_summer.jpg';
+    return resolvePath('images_assets/main_icon_summer.png');
   }
 
   // 🍂 Autumn (Sep 21 - Dec 20)
   if ((month === 9 && day >= 21) || (month === 10) || (month === 11) || (month === 12 && day <= 20)) {
-    return '/images_assets/main_icon_autumn.jpg';
+    return resolvePath('images_assets/main_icon_autumn.png');
   }
 
   // ❄️ Winter (Dec 21 - Mar 20)
   if ((month === 12 && day >= 21) || (month === 1) || (month === 2) || (month === 3 && day <= 20)) {
-    return '/images_assets/main_icon_winter.jpg';
+    return resolvePath('images_assets/main_icon_winter.png');
   }
 
   // 🌸 Spring (Mar 21 - Jun 20)
   if ((month === 3 && day >= 21) || (month === 4) || (month === 5) || (month === 6 && day <= 20)) {
-    return '/images_assets/main_icon_spring.jpg';
+    return resolvePath('images_assets/main_icon_spring.png');
   }
 
   // Default
-  return '/images_assets/main_icon.jpg';
+  return originalLogoPath;
 });
 </script>
 
@@ -66,7 +78,8 @@ const currentLogo = computed(() => {
         <!-- Funky border shape behind logo -->
         <div class="absolute inset-0 bg-retro-yellow rounded-[3rem] rotate-6 group-hover:rotate-12 transition-transform duration-500 shadow-neo-lg"></div>
         <div class="absolute inset-0 bg-retro-chocolate dark:bg-retro-cream rounded-[3rem] -rotate-3 group-hover:rotate-0 transition-transform duration-500 overflow-hidden border-4 border-retro-chocolate dark:border-retro-cream">
-           <img :src="currentLogo" :alt="`Logo ${SITE_INFO.name}`" class="w-full h-full object-cover transition-all duration-500" />
+           <img :src="currentLogo" :alt="`Logo ${SITE_INFO.name}`" class="absolute inset-0 w-full h-full object-cover" />
+           <img v-if="currentLogo !== originalLogoPath" :src="originalLogoPath" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover animate-fade-out-logo pointer-events-none" />
         </div>
       </div>
       
@@ -74,10 +87,10 @@ const currentLogo = computed(() => {
         Olivier <br class="md:hidden" /> <span class="text-retro-red dark:text-retro-yellow font-serif italic mx-2">&</span> Compagnie
       </h1>
       
-      <p class="text-xl md:text-3xl font-body text-retro-chocolate/90 dark:text-retro-cream/90 max-w-3xl mx-auto mb-14 font-medium tracking-wide transition-colors">
-        Salon de Toilettage Canin <br>
+      <h2 class="text-xl md:text-3xl font-body text-retro-chocolate/90 dark:text-retro-cream/90 max-w-3xl mx-auto mb-14 font-medium tracking-wide transition-colors">
+        Salon de Toilettage Canin à Culoz <br>
         <span class="inline-block mt-2 px-4 py-1 bg-retro-red text-retro-cream -rotate-1 text-lg md:text-xl rounded-lg shadow-sm">Ambiance 70s • Soins d'exception</span>
-      </p>
+      </h2>
 
       <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
         <a href="#services" class="bg-retro-yellow text-retro-chocolate font-bold text-xl py-5 px-12 rounded-full border-2 border-retro-chocolate shadow-neo dark:shadow-[6px_6px_0px_0px_#FDF5E6] transition-all duration-200 hover:shadow-none dark:hover:shadow-none hover:translate-x-1 hover:translate-y-1">
@@ -98,5 +111,13 @@ const currentLogo = computed(() => {
 }
 .animate-fade-in-up {
   animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-out-logo {
+  0%, 40% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.animate-fade-out-logo {
+  animation: fade-out-logo 2.5s ease-in-out forwards;
 }
 </style>
