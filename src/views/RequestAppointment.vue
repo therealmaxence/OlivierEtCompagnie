@@ -58,7 +58,6 @@ const handleEmailClick = (e: Event) => {
     return;
   }
   isGeneratingEmail.value = true;
-  // Reset after 3 seconds so the button becomes clickable again if needed
   setTimeout(() => {
     isGeneratingEmail.value = false;
   }, 20000);

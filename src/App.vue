@@ -11,6 +11,7 @@ import Flower from './components/Flower.vue';
     <!-- Background Decor (Fixed flowers) -->
     <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden">
       <div class="absolute inset-0 max-w-7xl mx-auto w-full h-full">
+        
         <!-- Floating Flowers with varying sizes, positions and delays -->
         <Flower class="top-32 md:-left-8 -left-10 animate-float-slow" size="w-20 h-20 md:w-32 md:h-32" delay="-2s" />
         <Flower class="top-[30%] -right-12 md:-right-16 animate-float-reverse" size="w-24 h-24 md:w-40 md:h-40" delay="-5s" />
