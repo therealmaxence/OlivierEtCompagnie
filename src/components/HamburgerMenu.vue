@@ -44,12 +44,12 @@ const emit = defineEmits<{
           </router-link>
           
           <router-link 
-            to="/horraires" 
+            to="/horaires" 
             @click="emit('close')"
             class="font-display text-3xl text-retro-chocolate dark:text-retro-cream hover:text-retro-red dark:hover:text-retro-yellow transition-colors"
             active-class="text-retro-red dark:text-retro-yellow"
           >
-            Horraires
+            Horaires
           </router-link>
           
           <router-link 

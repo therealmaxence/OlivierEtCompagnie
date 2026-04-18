@@ -22,7 +22,7 @@ const { isDark, toggleTheme } = useTheme();
     <div class="hidden md:flex items-center gap-8 font-body font-semibold text-retro-chocolate dark:text-retro-cream">
       <router-link to="/#services" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Services</router-link>
       <router-link to="/#gallery" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Galerie</router-link>
-      <router-link to="/horraires" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle" active-class="text-retro-red dark:text-retro-yellow animate-pulse">Horraires</router-link>
+      <router-link to="/horaires" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle" active-class="text-retro-red dark:text-retro-yellow animate-pulse">Horaires</router-link>
       <router-link to="/#contact" class="hover:text-retro-pink dark:hover:text-retro-pink transition-colors hover:animate-wiggle">Contact</router-link>
     </div>
 
