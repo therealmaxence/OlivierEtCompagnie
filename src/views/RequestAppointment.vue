@@ -3,12 +3,14 @@ import { ref, computed, onMounted } from 'vue';
 import { useRoute } from 'vue-router';
 import { Mail, User, Dog, Phone, Scissors } from 'lucide-vue-next';
 import { SITE_INFO } from '../data/siteInfo';
+import emailjs from '@emailjs/browser';
 
 const route = useRoute();
 
 const form = ref({
   clientName: '',
   clientPhone: '',
+  clientEmail: '',
   dogName: '',
   dogBreed: '',
   serviceDog: '',
@@ -22,45 +24,70 @@ onMounted(() => {
   }
 });
 
+
 const subject = computed(() => {
   return `Demande de RDV Toilettage - ${form.value.dogName} (${form.value.dogBreed})`;
 });
 
-const body = computed(() => {
-  let text = `Bonjour,\n\nJe souhaiterais prendre rendez-vous chez ${SITE_INFO.name}.\n\n`;
-  
-  text += `👤 CONTACT\nNom: ${form.value.clientName}\nTéléphone: ${form.value.clientPhone}\n\n`;
-
-  text += `🐕 CHIEN\nNom: ${form.value.dogName}\nRace: ${form.value.dogBreed}\nService souhaité: ${form.value.serviceDog}\n\n`;
-
-  text += `📅 DISPONIBILITÉS\n${form.value.preferredDates}\n\n`;
-  
-  if (form.value.message) {
-    text += `📝 MESSAGE\n${form.value.message}\n\n`;
-  }
-
-  return encodeURIComponent(text);
-});
-
-const mailtoLink = computed(() => {
-  return `mailto:${SITE_INFO.email}?subject=${encodeURIComponent(subject.value)}&body=${body.value}`;
-});
-
 const isFormValid = computed(() => {
-  return form.value.clientName.trim().length > 0 && form.value.clientPhone.trim().length > 0;
+  return form.value.clientName.trim().length > 0 && 
+         form.value.clientPhone.trim().length > 0 &&
+         form.value.clientEmail.trim().length > 0 &&
+         /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.value.clientEmail);
 });
 
 const isGeneratingEmail = ref(false);
+const emailSentSuccess = ref(false);
+const emailSentError = ref(false);
 
-const handleEmailClick = (e: Event) => {
+const handleEmailClick = async (e: Event) => {
   if (!isFormValid.value) {
     e.preventDefault();
     return;
   }
+  
   isGeneratingEmail.value = true;
-  setTimeout(() => {
+  emailSentSuccess.value = false;
+  emailSentError.value = false;
+
+  try {
+    const templateParams = {
+      subject: subject.value,
+      client_name: form.value.clientName,
+      client_phone: form.value.clientPhone,
+      client_email: form.value.clientEmail,
+      dog_name: form.value.dogName,
+      dog_breed: form.value.dogBreed,
+      service_dog: form.value.serviceDog,
+      preferred_dates: form.value.preferredDates,
+      message: form.value.message,
+      to_email: SITE_INFO.email
+    };
+
+    await emailjs.send(
+      import.meta.env.VITE_EMAILJS_SERVICE_ID || 'YOUR_SERVICE_ID',
+      import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID',
+      templateParams,
+      import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'YOUR_PUBLIC_KEY'
+    );
+    
+    emailSentSuccess.value = true;
+    form.value = {
+      clientName: '',
+      clientPhone: '',
+      clientEmail: '',
+      dogName: '',
+      dogBreed: '',
+      serviceDog: '',
+      message: '',
+      preferredDates: ''
+    };
+  } catch (err) {
+    console.error('EmailJS Error:', err);
+    emailSentError.value = true;
+  } finally {
     isGeneratingEmail.value = false;
-  }, 20000);
+  }
 };
 </script>
 
@@ -123,6 +150,10 @@ const handleEmailClick = (e: Event) => {
                 placeholder="06 12 34 56 78"
               >
             </div>
+            <div class="space-y-2 md:col-span-2">
+              <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Adresse Email <span class="text-retro-red dark:text-retro-yellow">*</span></label>
+              <input v-model="form.clientEmail" required type="email" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="jean.dupont@email.com">
+            </div>
           </div>
         </div>
 
@@ -161,9 +192,10 @@ const handleEmailClick = (e: Event) => {
         </div>
 
         <div class="pt-6 flex flex-col gap-4">
-          <a 
-            :href="(isFormValid && !isGeneratingEmail) ? mailtoLink : undefined"
+          <button 
+            type="button"
             @click="handleEmailClick"
+            :disabled="!isFormValid || isGeneratingEmail"
             :class="[
               'block w-full font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3',
               isGeneratingEmail
@@ -177,24 +209,23 @@ const handleEmailClick = (e: Event) => {
                <Mail v-if="!isGeneratingEmail" />
             </div>
             <span v-if="isGeneratingEmail" class="flex items-center">
-              Création du mail en cours
+              Envoi en cours
               <span class="inline-flex ml-1 w-6 overflow-hidden">
                 <span class="animate-bounce" style="animation-delay: 0ms">.</span>
                 <span class="animate-bounce" style="animation-delay: 150ms">.</span>
                 <span class="animate-bounce" style="animation-delay: 300ms">.</span>
               </span>
             </span>
-            <span v-else>{{ isFormValid ? 'Envoyer la demande par email' : 'Remplissez vos coordonnées' }}</span>
-          </a>
-
-          <a 
-            :href="`mailto:${SITE_INFO.email}`"
-            class="block w-full bg-retro-cream dark:bg-retro-chocolate text-retro-chocolate dark:text-retro-cream font-bold text-lg md:text-xl py-4 px-4 rounded-xl border-2 border-retro-chocolate dark:border-retro-cream hover:bg-retro-chocolate/5 dark:hover:bg-retro-cream/5 transition-all duration-200 text-center flex flex-wrap items-center justify-center gap-3"
-          >
-            Mail personnalisé (pour une demande spécifique)
-          </a>
+            <span v-else>{{ isFormValid ? 'Envoyer la demande' : 'Remplissez vos coordonnées' }}</span>
+          </button>
           
-          <p class="text-center text-sm text-retro-chocolate/70 dark:text-retro-cream/70">Cela ouvrira votre application de messagerie par défaut.</p>
+          <div v-if="emailSentSuccess" class="p-4 bg-green-100 dark:bg-green-900 border-2 border-green-600 rounded-xl text-green-800 dark:text-green-100 text-center font-bold animate-fade-in">
+            Votre demande a été envoyée avec succès ! Nous vous recontacterons très bientôt.
+          </div>
+          
+          <div v-if="emailSentError" class="p-4 bg-red-100 dark:bg-red-900 border-2 border-red-600 rounded-xl text-red-800 dark:text-red-100 text-center font-bold animate-fade-in">
+            Une erreur s'est produite lors de l'envoi. Veuillez réessayer plus tard ou nous appeler directement.
+          </div>
         </div>
 
       </form>

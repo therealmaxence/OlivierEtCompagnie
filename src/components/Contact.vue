@@ -18,13 +18,13 @@ import { SITE_INFO } from '../data/siteInfo';
              <span class="font-semibold">{{ SITE_INFO.phone }}</span>
           </a>
 
-          <a :href="`mailto:${SITE_INFO.email}`" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
+          <router-link to="/rendez-vous" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
              <div class="w-12 h-12 shrink-0 bg-retro-red dark:bg-retro-chocolate dark:text-retro-red rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-cream text-retro-cream group-hover:shadow-[2px_2px_0px_0px_#4B2C20] dark:group-hover:shadow-[2px_2px_0px_0px_#FDF5E6] transition-shadow">
                <Mail :size="20" />
              </div>
-             <span class="font-semibold md:hidden">{{ SITE_INFO.email.substring(0, 14) }}...</span>
-             <span class="font-semibold hidden md:inline">{{ SITE_INFO.email }}</span>
-          </a>
+             <span class="font-semibold md:hidden">Nous écrire</span>
+             <span class="font-semibold hidden md:inline">Nous envoyer un email</span>
+          </router-link>
           
           <a :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_INFO.address)}`" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
              <div class="w-12 h-12 shrink-0 bg-retro-chocolate dark:bg-retro-cream rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-chocolate text-retro-cream dark:text-retro-chocolate group-hover:shadow-[2px_2px_0px_0px_#EAB308] transition-shadow">
