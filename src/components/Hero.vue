@@ -89,7 +89,7 @@ const currentLogo = computed(() => {
       
       <h2 class="text-xl md:text-3xl font-body text-retro-chocolate/90 dark:text-retro-cream/90 max-w-3xl mx-auto mb-14 font-medium tracking-wide transition-colors">
         Salon de Toilettage Canin à Culoz <br>
-        <span class="inline-block mt-2 px-4 py-1 bg-retro-red text-retro-cream -rotate-1 text-lg md:text-xl rounded-lg shadow-sm">Ambiance 70s • Soins d'exception</span>
+        <span class="inline-block mt-2 px-4 py-1 bg-retro-red text-retro-cream -rotate-1 text-lg md:text-xl rounded-lg shadow-sm">Ambiance colorée • Soins d'exception</span>
       </h2>
 
       <div class="flex flex-col md:flex-row gap-6 justify-center items-center">
@@ -110,7 +110,7 @@ const currentLogo = computed(() => {
   100% { opacity: 1; transform: translateY(0); }
 }
 .animate-fade-in-up {
-  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: fade-in-up 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fade-out-logo {
@@ -118,6 +118,6 @@ const currentLogo = computed(() => {
   100% { opacity: 0; }
 }
 .animate-fade-out-logo {
-  animation: fade-out-logo 2.5s ease-in-out forwards;
+  animation: fade-out-logo 5s ease-in-out forwards;
 }
 </style>

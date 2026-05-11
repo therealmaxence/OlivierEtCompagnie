@@ -14,19 +14,9 @@ export interface Service {
 
 export const services: Service[] = [
     {
-        id: 'cocker-springer',
+        id: 'debourrage',
         icon: Scissors,
-        title: "Cocker / Springer",
-        price: "Dès 65€",
-        duration: "Sur rendez-vous",
-        shortDescription: "Épilation ou coupe ciseaux spécifique.",
-        longDescription: "Prestation technique spécifique aux Cockers et Springers, comprenant l'épilation ou la coupe aux ciseaux adaptée aux besoins de leur pelage.",
-        type: 'dog'
-    },
-    {
-        id: 'spitz-nordique',
-        icon: Scissors,
-        title: "Spitz / Type Nordique",
+        title: "Débourrage",
         price: "Dès 60€",
         duration: "Sur rendez-vous",
         shortDescription: "Débourrage spécifique du sous-poil.",
