@@ -20,7 +20,7 @@ export const services: Service[] = [
         price: "Dès 60€",
         duration: "Sur rendez-vous",
         shortDescription: "Débourrage spécifique du sous-poil.",
-        longDescription: "Soin particulier pour les Spitz et chiens de type nordique. Séparation et aération du pelage par un débourrage minutieux, tout en respectant leur sous-poil.",
+        longDescription: "Séparation et aération du pelage par un débourrage minutieux, tout en respectant leur sous-poil.",
         type: 'dog'
     },
     {
@@ -59,7 +59,7 @@ export const services: Service[] = [
         title: "Supplément parasites",
         price: "7€",
         duration: "-",
-        shortDescription: "Shampoing + désinfection du salon.",
+        shortDescription: "Shampoing complet + désinfection du salon.",
         longDescription: "En cas de visite surprise de puces ou de tiques : traitement complet du chien (shampoing anti-parasites) ainsi que la désinfection nécessaire du salon.",
         type: 'dog'
     }
