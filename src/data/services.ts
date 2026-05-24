@@ -39,8 +39,8 @@ export const services: Service[] = [
         title: "Soin du visage",
         price: "12€",
         duration: "Rapide",
-        shortDescription: "Nettoyage des yeux et des oreilles.",
-        longDescription: "Le soin idéal entre deux bains pour rafraichir son visage, il nettoie en douceur le contour des yeux et le conduit de ses oreilles.",
+        shortDescription: "Nettoyage des yeux et des oreilles, et baume pour la truffe.",
+        longDescription: "Le soin idéal entre deux bains pour rafraichir son visage, il nettoie en douceur le contour des yeux et le conduit de ses oreilles, et comprend l'application d'un baume protecteur pour sa truffe.",
         type: 'dog'
     },
     {

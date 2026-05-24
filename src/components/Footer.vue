@@ -12,7 +12,7 @@ import { SITE_INFO } from '../data/siteInfo';
     <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
       <div class="text-center md:text-left">
         <h2 class="font-display text-3xl mb-2">{{ SITE_INFO.name }}</h2>
-        <p class="font-body opacity-80 max-w-xs">Le rendez-vous beauté rétro pour votre meilleur ami, grand ou petit.</p>
+        <p class="font-body opacity-80 max-w-xs">Le rendez-vous beauté pour votre meilleur ami, grand ou petit.</p>
       </div>
 
       <div class="text-center md:text-right font-body">

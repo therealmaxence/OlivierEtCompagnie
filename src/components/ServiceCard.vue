@@ -34,6 +34,15 @@ defineProps<{
         <span>{{ duration }}</span>
       </div>
     </div>
-    <p class="text-retro-chocolate/80 dark:text-retro-cream/80 font-body z-10 leading-relaxed transition-colors">{{ shortDescription }}</p>
+    <p class="text-retro-chocolate/80 dark:text-retro-cream/80 font-body z-10 leading-relaxed transition-colors mb-6">{{ shortDescription }}</p>
+    
+    <!-- Visual clickability cue: premium, animated button for mobile/desktop -->
+    <div class="mt-auto pt-4 flex items-center justify-between border-t border-retro-chocolate/10 dark:border-retro-cream/10 z-10">
+      <span class="text-retro-chocolate/60 dark:text-retro-cream/60 font-body text-xs font-semibold uppercase tracking-wider">Prestation</span>
+      <div class="flex items-center gap-1.5 bg-retro-red text-retro-cream dark:bg-retro-yellow dark:text-retro-chocolate px-4 py-2 rounded-full border-2 border-retro-chocolate dark:border-retro-cream shadow-[2px_2px_0px_0px_#4B2C20] dark:shadow-[2px_2px_0px_0px_#FDF5E6] text-xs font-bold font-body transition-all duration-300 group-hover:shadow-none group-hover:translate-x-0.5 group-hover:translate-y-0.5">
+        <span>Voir détails</span>
+        <span class="text-xs transform group-hover:translate-x-1 transition-transform duration-300">→</span>
+      </div>
+    </div>
   </router-link>
 </template>

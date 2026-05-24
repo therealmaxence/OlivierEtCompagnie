@@ -174,7 +174,7 @@ const handleEmailClick = async (e: Event) => {
           </div>
           <div class="space-y-2">
             <label class="font-body font-bold text-retro-chocolate dark:text-retro-cream text-sm">Service souhaité</label>
-            <input v-model="form.serviceDog" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Coupe ciseaux, tonte, épilation...">
+            <input v-model="form.serviceDog" type="text" class="w-full bg-retro-cream dark:bg-[#2A1810] border-2 border-retro-chocolate/20 dark:border-retro-cream/20 rounded-lg p-3 focus:outline-none focus:border-retro-chocolate dark:focus:border-retro-cream text-retro-chocolate dark:text-retro-cream transition-colors" placeholder="Coupe ciseaux, tonte, soin...">
           </div>
         </div>
 

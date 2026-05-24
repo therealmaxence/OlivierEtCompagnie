@@ -61,11 +61,11 @@ import { Droplets, Settings2, Scissors } from 'lucide-vue-next';
               <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 68 €</td>
               <td class="p-6">À PARTIR DE 95 €</td>
             </tr>
-            <!-- Coupe / Epilation -->
+            <!-- Coupe -->
             <tr class="border-b-4 border-retro-chocolate dark:border-retro-cream last:border-b-0 hover:bg-black/5 dark:hover:bg-white/5 transition-colors">
               <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream font-display flex flex-col md:flex-row items-center justify-center gap-3">
                 <span class="p-2 bg-retro-red text-white rounded-full"><Scissors :size="24" /></span>
-                COUPE / EPILATION
+                COUPE
               </td>
               <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 48 €</td>
               <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 58 €</td>
