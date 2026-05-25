@@ -6,10 +6,20 @@ import { useTheme } from '../composables/useTheme';
 import { SITE_INFO } from '../data/siteInfo';
 
 const isMenuOpen = ref(false);
+const showSPABanner = ref(true);
 const { isDark, toggleTheme } = useTheme();
 </script>
 
 <template>
+  <!-- SPA Adoption Banner -->
+  <div v-if="showSPABanner" class="bg-retro-pink text-retro-chocolate dark:bg-[#4A281E] dark:text-retro-cream py-3 px-10 text-center font-body font-bold text-sm md:text-base border-b-2 border-retro-chocolate dark:border-retro-cream flex flex-wrap items-center justify-center gap-2 relative z-50 select-none shadow-[0_4px_0_0_#4B2C20] dark:shadow-[0_4px_0_0_#FDF5E6] md:shadow-none dark:md:shadow-none transition-all duration-300">
+    <span class="inline-block animate-wiggle">🐾</span>
+    <span>Bénéficiez de <strong class="text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider">-10%</strong> de réduction si l'animal toiletté a été adopté à la SPA ! ❤️</span>
+    <button @click="showSPABanner = false" class="absolute right-3 top-1/2 -translate-y-1/2 hover:scale-110 transition-transform cursor-pointer text-retro-chocolate dark:text-retro-cream/80 opacity-70 hover:opacity-100 p-1 flex items-center justify-center" aria-label="Fermer la bannière">
+      <span class="text-sm font-bold">✕</span>
+    </button>
+  </div>
+
   <nav class="sticky top-0 z-50 bg-retro-cream/95 dark:bg-retro-chocolate/95 backdrop-blur-md border-b-2 border-retro-chocolate dark:border-retro-cream py-4 px-6 md:px-12 flex justify-between items-center shadow-[0_6px_0_0_#4B2C20] dark:shadow-[0_6px_0_0_#FDF5E6] transition-all duration-300">
     <div class="flex items-center gap-3 group cursor-pointer" @click="$router.push('/')">
       <div class="bg-retro-chocolate dark:bg-retro-cream text-retro-cream dark:text-retro-chocolate p-2 rounded-full border-2 border-retro-chocolate dark:border-retro-cream transform group-hover:rotate-12 transition-transform duration-300">

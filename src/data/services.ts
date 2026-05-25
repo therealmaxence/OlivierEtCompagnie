@@ -1,4 +1,4 @@
-import { Dog, Sparkles, Scissors, Cat, Bug } from 'lucide-vue-next';
+import { Dog, Sparkles, Scissors, Cat, Bug, Heart } from 'lucide-vue-next';
 import type { Component } from 'vue';
 
 export interface Service {
@@ -61,6 +61,16 @@ export const services: Service[] = [
         duration: "-",
         shortDescription: "Shampoing complet + désinfection du salon.",
         longDescription: "En cas de visite surprise de puces ou de tiques : traitement complet du chien (shampoing anti-parasites) ainsi que la désinfection nécessaire du salon.",
+        type: 'dog'
+    },
+    {
+        id: 'soin-pelage',
+        icon: Heart,
+        title: "Soin du pelage",
+        price: "7€",
+        duration: "Rapide",
+        shortDescription: "Soin nourrissant et protecteur pour le poil.",
+        longDescription: "Un soin ciblé appliqué sur l'ensemble du pelage pour nourrir le poil en profondeur, lui redonner tout son éclat et sa douceur, tout en facilitant le brossage.",
         type: 'dog'
     }
 ];
