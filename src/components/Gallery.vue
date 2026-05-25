@@ -16,7 +16,7 @@ const images = [
       <div class="mb-16 flex flex-col md:flex-row justify-between items-center md:items-end gap-6">
         <div class="text-center md:text-left">
           <h2 class="text-5xl md:text-6xl text-retro-chocolate dark:text-retro-cream mb-4 transition-colors">La Galerie</h2>
-          <p class="text-xl text-retro-chocolate/70 dark:text-retro-cream/70 font-body transition-colors">Instants volés au salon</p>
+          <p class="text-xl text-retro-chocolate/70 dark:text-retro-cream/70 font-body transition-colors">Votre boule de poils pourrait être le prochain modèle de notre galerie ! ;-)</p>
         </div>
         <div class="hidden md:block w-32 h-1 bg-retro-chocolate dark:bg-retro-cream rounded-full transition-colors"></div>
       </div>

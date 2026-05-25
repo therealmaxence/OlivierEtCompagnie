@@ -45,22 +45,4 @@ const router = createRouter({
     }
 })
 
-let isSessionUnlocked = false;
-
-router.beforeEach((to, _from, next) => {
-    // Quick unlock via URL
-    if (to.query.pwd === 'olivier') {
-        isSessionUnlocked = true;
-        const newQuery = { ...to.query };
-        delete newQuery.pwd;
-        return next({ path: to.path, query: newQuery, hash: to.hash });
-    }
-
-    if (!isSessionUnlocked && to.name !== 'maintenance') {
-        return next({ name: 'maintenance' });
-    }
-
-    next();
-});
-
 export default router

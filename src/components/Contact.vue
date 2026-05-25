@@ -10,7 +10,7 @@ import { SITE_INFO } from '../data/siteInfo';
       <div class="p-10 md:p-16 md:w-1/2 flex flex-col justify-center">
         <h2 class="text-4xl md:text-5xl text-retro-chocolate dark:text-retro-cream mb-10 transition-colors">Restons en contact</h2>
         
-        <div class="space-y-8 font-body text-lg text-retro-chocolate dark:text-retro-cream">
+        <div class="space-y-8 font-body text-lg text-retro-chocolate dark:text-retro-cream min-w-0 w-full">
           <a :href="`tel:${SITE_INFO.phoneCompact}`" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
              <div class="w-12 h-12 shrink-0 bg-retro-yellow dark:bg-retro-chocolate dark:text-retro-yellow rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-cream group-hover:shadow-[2px_2px_0px_0px_#4B2C20] dark:group-hover:shadow-[2px_2px_0px_0px_#FDF5E6] transition-shadow">
                <Phone :size="20" />
@@ -18,12 +18,11 @@ import { SITE_INFO } from '../data/siteInfo';
              <span class="font-semibold">{{ SITE_INFO.phone }}</span>
           </a>
 
-          <router-link to="/rendez-vous" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">
+          <router-link to="/rendez-vous" class="flex items-center gap-4 hover:translate-x-2 transition-transform group min-w-0 w-full">
              <div class="w-12 h-12 shrink-0 bg-retro-red dark:bg-retro-chocolate dark:text-retro-red rounded-full flex items-center justify-center border-2 border-retro-chocolate dark:border-retro-cream text-retro-cream group-hover:shadow-[2px_2px_0px_0px_#4B2C20] dark:group-hover:shadow-[2px_2px_0px_0px_#FDF5E6] transition-shadow">
                <Mail :size="20" />
              </div>
-             <span class="font-semibold md:hidden">Nous écrire</span>
-             <span class="font-semibold hidden md:inline">Nous envoyer un email</span>
+             <span class="font-semibold truncate min-w-0 flex-1 text-left select-all">{{ SITE_INFO.email }}</span>
           </router-link>
           
           <a :href="`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(SITE_INFO.address)}`" target="_blank" rel="noopener noreferrer" class="flex items-center gap-4 hover:translate-x-2 transition-transform group">

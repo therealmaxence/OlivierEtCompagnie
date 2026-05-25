@@ -2,18 +2,17 @@
 import { Clock, CalendarOff } from 'lucide-vue-next';
 
 const hours = [
-  { day: 'Lundi', time: 'Fermé' },
-  { day: 'Mardi', time: '9h00 - 18h00' },
-  { day: 'Mercredi', time: '9h00 - 18h00' },
-  { day: 'Jeudi', time: '9h00 - 18h00' },
-  { day: 'Vendredi', time: '9h00 - 19h00' },
-  { day: 'Samedi', time: '9h00 - 17h00' },
+  { day: 'Lundi', time: '8h30 - 19h30' },
+  { day: 'Mardi', time: 'Fermé' },
+  { day: 'Mercredi', time: '8h30 - 19h30' },
+  { day: 'Jeudi', time: 'Fermé' },
+  { day: 'Vendredi', time: '8h30 - 19h30' },
+  { day: 'Samedi', time: 'Fermé' },
   { day: 'Dimanche', time: 'Fermé' },
 ];
 
 const vacations = [
-  { label: 'Vacances d\'hiver', date: 'Du 24 Février au 2 Mars included' },
-  { label: 'Pont de l\'Ascension', date: 'Du 29 Mai au 1 Juin included' },
+  { label: 'Aucune fermeture exceptionnelle', date: 'Les périodes de fermeture exceptionnelles seront communiquées à l\'avance et seront indiquées ici.' }
 ];
 </script>
 

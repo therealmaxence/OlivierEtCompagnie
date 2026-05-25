@@ -17,7 +17,8 @@ import { SITE_INFO } from '../data/siteInfo';
 
       <div class="text-center md:text-right font-body">
         <h3 class="font-bold text-lg mb-2 text-retro-yellow">Horaires</h3>
-        <p class="opacity-80">Bientôt disponible</p>
+        <p class="opacity-90">Lundi - Mercredi - Vendredi : 8h30 - 19h30</p>
+        <p class="opacity-60 text-sm mt-1">Mardi - Jeudi - Samedi - Dimanche : Fermé</p>
       </div>
     </div>
     
