@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import { Scissors, Menu, Moon, Sun } from 'lucide-vue-next';
 import HamburgerMenu from './HamburgerMenu.vue';
 import { useTheme } from '../composables/useTheme';
@@ -8,13 +8,43 @@ import { SITE_INFO } from '../data/siteInfo';
 const isMenuOpen = ref(false);
 const showSPABanner = ref(true);
 const { isDark, toggleTheme } = useTheme();
+
+const currentAnnouncementIndex = ref(0);
+const announcements = [
+  {
+    icon: '🐾',
+    text: "Bénéficiez de <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">-10%</strong> de réduction si l'animal toiletté a été adopté à la SPA ! ❤️"
+  },
+  {
+    icon: '🎁',
+    text: "Nouveau : Votre fidélité récompensée ! La <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">10ème</strong> séance est à <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">-50%</strong> ! ✨"
+  }
+];
+
+let intervalId: any = null;
+
+onMounted(() => {
+  intervalId = setInterval(() => {
+    currentAnnouncementIndex.value = (currentAnnouncementIndex.value + 1) % announcements.length;
+  }, 6000);
+});
+
+onUnmounted(() => {
+  if (intervalId) clearInterval(intervalId);
+});
 </script>
 
 <template>
-  <!-- SPA Adoption Banner -->
-  <div v-if="showSPABanner" class="bg-retro-pink text-retro-chocolate dark:bg-[#4A281E] dark:text-retro-cream py-3 px-10 text-center font-body font-bold text-sm md:text-base border-b-2 border-retro-chocolate dark:border-retro-cream flex flex-wrap items-center justify-center gap-2 relative z-50 select-none shadow-[0_4px_0_0_#4B2C20] dark:shadow-[0_4px_0_0_#FDF5E6] md:shadow-none dark:md:shadow-none transition-all duration-300">
-    <span class="inline-block animate-wiggle">🐾</span>
-    <span>Bénéficiez de <strong class="text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider">-10%</strong> de réduction si l'animal toiletté a été adopté à la SPA ! ❤️</span>
+  <!-- SPA & Loyalty Announcement Banner -->
+  <div v-if="showSPABanner" class="bg-retro-pink text-retro-chocolate dark:bg-[#4A281E] dark:text-retro-cream py-3 px-10 text-center font-body font-bold text-sm md:text-base border-b-2 border-retro-chocolate dark:border-retro-cream relative z-50 select-none shadow-[0_4px_0_0_#4B2C20] dark:shadow-[0_4px_0_0_#FDF5E6] md:shadow-none dark:md:shadow-none transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex items-center justify-center min-h-[1.5rem]">
+      <Transition name="fade" mode="out-in">
+        <div :key="currentAnnouncementIndex" class="flex items-center justify-center gap-2 flex-wrap">
+          <span class="inline-block animate-wiggle shrink-0">{{ announcements[currentAnnouncementIndex]?.icon }}</span>
+          <span v-html="announcements[currentAnnouncementIndex]?.text"></span>
+        </div>
+      </Transition>
+    </div>
     <button @click="showSPABanner = false" class="absolute right-3 top-1/2 -translate-y-1/2 hover:scale-110 transition-transform cursor-pointer text-retro-chocolate dark:text-retro-cream/80 opacity-70 hover:opacity-100 p-1 flex items-center justify-center" aria-label="Fermer la bannière">
       <span class="text-sm font-bold">✕</span>
     </button>
@@ -61,3 +91,14 @@ const { isDark, toggleTheme } = useTheme();
     <HamburgerMenu :is-open="isMenuOpen" @close="isMenuOpen = false" />
   </nav>
 </template>
+
+<style scoped>
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.4s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+</style>
