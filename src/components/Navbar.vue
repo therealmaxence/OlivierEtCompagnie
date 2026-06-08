@@ -13,7 +13,7 @@ const currentAnnouncementIndex = ref(0);
 const announcements = [
   {
     icon: '🐾',
-    text: "Bénéficiez de <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">-10%</strong> de réduction si l'animal toiletté a été adopté à la SPA ! ❤️"
+    text: "Bénéficiez de <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">-10%</strong> pour les animaux adoptés en refuge (sur présentation du contrat d'adoption) ! ❤️"
   },
   {
     icon: '🎁',

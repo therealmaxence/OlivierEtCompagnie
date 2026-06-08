@@ -87,12 +87,12 @@ import { Droplets, Settings2, Scissors } from 'lucide-vue-next';
           </div>
         </div>
         
-        <!-- SPA Solidarity Announcement -->
+        <!-- Adoption Refuge Announcement -->
         <div class="bg-retro-pink dark:bg-[#4A281E] text-retro-chocolate dark:text-retro-cream p-6 rounded-2xl border-2 border-retro-chocolate dark:border-retro-cream shadow-neo dark:shadow-[4px_4px_0px_0px_#FDF5E6] flex items-center gap-4 text-left transition-transform hover:-translate-y-1 duration-300">
           <span class="text-4xl shrink-0">🐾</span>
           <div>
-            <h4 class="font-display text-xl tracking-wide text-retro-chocolate dark:text-retro-yellow">Adoption SPA</h4>
-            <p class="font-body text-sm font-semibold opacity-90 mt-1">Bénéficiez de <strong class="text-retro-red dark:text-retro-yellow font-display text-lg">-10%</strong> de réduction immédiate sur tous nos soins si votre compagnon a été adopté à la SPA !</p>
+            <h4 class="font-display text-xl tracking-wide text-retro-chocolate dark:text-retro-yellow">Adoption en Refuge</h4>
+            <p class="font-body text-sm font-semibold opacity-90 mt-1">Bénéficiez de <strong class="text-retro-red dark:text-retro-yellow font-display text-lg">-10%</strong> sur tous nos soins si votre compagnon a été adopté en refuge, sur présentation du contrat d'adoption !</p>
           </div>
         </div>
       </div>
