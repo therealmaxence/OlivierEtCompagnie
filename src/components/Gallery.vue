@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
+import { resolvePath } from '../utils/path';
 
-const resolvePath = (path: string) => {
-  const base = import.meta.env.BASE_URL || '/';
-  if (base.endsWith('/') && path.startsWith('/')) {
-    return base + path.slice(1);
-  }
-  return base + path;
-};
+interface GalleryImage {
+  url: string;
+  alt: string;
+  class: string;
+  objectPosition?: 'object-top' | 'object-center' | 'object-bottom';
+}
 
-const images = [
+const images: GalleryImage[] = [
   { url: 'https://images.unsplash.com/photo-1611173622933-91942d394b04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Vintage Salon Interior', class: 'md:col-span-1 md:row-span-1' },
   { url: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=800&auto=format&fit=crop', alt: 'Grooming Dog', class: 'md:col-span-1 md:row-span-1' },
   { url: resolvePath('saloon_pictures/dog.jpeg'), alt: 'Chien au salon', class: 'md:col-span-2 md:row-span-2', objectPosition: 'object-top' },
@@ -66,7 +66,7 @@ onUnmounted(() => {
             :ref="(el) => { if (el) imageRefs[index] = el as any }"
             :src="img.url" 
             :alt="img.alt" 
-            :class="['w-full h-full object-cover parallax-img', (img as any).objectPosition || 'object-center']" 
+            :class="['w-full h-full object-cover parallax-img', img.objectPosition || 'object-center']" 
             loading="lazy" 
           />
           <div class="absolute inset-0 bg-retro-chocolate/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>

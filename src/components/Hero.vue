@@ -2,14 +2,7 @@
 import { computed } from 'vue';
 import { SITE_INFO } from '../data/siteInfo';
 
-const resolvePath = (path: string) => {
-  const base = import.meta.env.BASE_URL;
-  // If base ends with slash and path starts with slash, remove one slash
-  if (base.endsWith('/') && path.startsWith('/')) {
-    return base + path.slice(1);
-  }
-  return base + path;
-};
+import { resolvePath } from '../utils/path';
 
 const originalLogoPath = resolvePath('images_assets/main_icon.png');
 
