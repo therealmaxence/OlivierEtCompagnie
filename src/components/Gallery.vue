@@ -1,9 +1,17 @@
 <script setup lang="ts">
+const resolvePath = (path: string) => {
+  const base = import.meta.env.BASE_URL || '/';
+  if (base.endsWith('/') && path.startsWith('/')) {
+    return base + path.slice(1);
+  }
+  return base + path;
+};
+
 const images = [
-  { url: 'https://images.unsplash.com/photo-1611173622933-91942d394b04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Vintage Salon Interior', class: 'md:col-span-2 md:row-span-2' },
+  { url: 'https://images.unsplash.com/photo-1611173622933-91942d394b04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Vintage Salon Interior', class: 'md:col-span-1 md:row-span-1' },
   { url: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=800&auto=format&fit=crop', alt: 'Grooming Dog', class: 'md:col-span-1 md:row-span-1' },
-  { url: 'https://images.unsplash.com/photo-1531719045252-d9721d0d1ba8?q=80&w=1167&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Barber Interpretation', class: 'md:col-span-1 md:row-span-1' },
-  { url: 'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=800&auto=format&fit=crop', alt: 'Styling Hair', class: 'md:col-span-1 md:row-span-2' },
+  { url: resolvePath('saloon_pictures/dog.jpeg'), alt: 'Chien au salon', class: 'md:col-span-2 md:row-span-2', objectPosition: 'object-top' },
+  { url: resolvePath('saloon_pictures/dog_with_groomer.jpeg'), alt: 'Toilettage de chien', class: 'md:col-span-1 md:row-span-2', objectPosition: 'object-top' },
   { url: 'https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=800&auto=format&fit=crop', alt: 'Happy Dog', class: 'md:col-span-1 md:row-span-1' },
   { url: 'https://images.unsplash.com/photo-1617650927620-7fa98f5c9d5e?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Retro Tools', class: 'md:col-span-2 md:row-span-1' },
   { url: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=800&auto=format&fit=crop', alt: 'Dog in Towel', class: 'md:col-span-1 md:row-span-1' },
@@ -24,7 +32,7 @@ const images = [
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[250px] grid-flow-dense">
         <div v-for="(img, index) in images" :key="index" 
              :class="['rounded-[2rem] overflow-hidden border-2 border-retro-chocolate dark:border-retro-cream shadow-neo dark:shadow-[6px_6px_0px_0px_#FDF5E6] group relative transition-all', img.class]">
-          <img :src="img.url" :alt="img.alt" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" />
+          <img :src="img.url" :alt="img.alt" :class="['w-full h-full object-cover transition-transform duration-700 group-hover:scale-110', (img as any).objectPosition || 'object-center']" loading="lazy" />
           <div class="absolute inset-0 bg-retro-chocolate/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         </div>
       </div>
