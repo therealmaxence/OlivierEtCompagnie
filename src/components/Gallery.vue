@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { ref, onMounted, onUnmounted } from 'vue';
+
 const resolvePath = (path: string) => {
   const base = import.meta.env.BASE_URL || '/';
   if (base.endsWith('/') && path.startsWith('/')) {
@@ -16,6 +18,34 @@ const images = [
   { url: 'https://images.unsplash.com/photo-1617650927620-7fa98f5c9d5e?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Retro Tools', class: 'md:col-span-2 md:row-span-1' },
   { url: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=800&auto=format&fit=crop', alt: 'Dog in Towel', class: 'md:col-span-1 md:row-span-1' },
 ];
+
+const imageRefs = ref<HTMLImageElement[]>([]);
+
+const handleParallax = () => {
+  const viewHeight = window.innerHeight;
+  imageRefs.value.forEach((img) => {
+    if (!img) return;
+    const rect = img.getBoundingClientRect();
+    if (rect.bottom >= 0 && rect.top <= viewHeight) {
+      const totalRange = viewHeight + rect.height;
+      const progress = (viewHeight - rect.top) / totalRange;
+      const clampedProgress = Math.max(0, Math.min(1, progress));
+      // Subtle parallax movement offset (-35px to +35px)
+      const translation = (clampedProgress - 0.5) * -70;
+      img.style.setProperty('--parallax-y', `${translation}px`);
+    }
+  });
+};
+
+onMounted(() => {
+  window.addEventListener('scroll', handleParallax, { passive: true });
+  // Set initial position
+  setTimeout(handleParallax, 50);
+});
+
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleParallax);
+});
 </script>
 
 <template>
@@ -32,10 +62,27 @@ const images = [
       <div class="grid grid-cols-1 md:grid-cols-4 gap-6 auto-rows-[250px] grid-flow-dense">
         <div v-for="(img, index) in images" :key="index" 
              :class="['rounded-[2rem] overflow-hidden border-2 border-retro-chocolate dark:border-retro-cream shadow-neo dark:shadow-[6px_6px_0px_0px_#FDF5E6] group relative transition-all', img.class]">
-          <img :src="img.url" :alt="img.alt" :class="['w-full h-full object-cover transition-transform duration-700 group-hover:scale-110', (img as any).objectPosition || 'object-center']" loading="lazy" />
+          <img 
+            :ref="(el) => { if (el) imageRefs[index] = el as any }"
+            :src="img.url" 
+            :alt="img.alt" 
+            :class="['w-full h-full object-cover parallax-img', (img as any).objectPosition || 'object-center']" 
+            loading="lazy" 
+          />
           <div class="absolute inset-0 bg-retro-chocolate/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
         </div>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.parallax-img {
+  transform: scale(1.2) translateY(var(--parallax-y, 0px));
+  will-change: transform;
+  transition: transform 0.15s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.group:hover .parallax-img {
+  transform: scale(1.28) translateY(var(--parallax-y, 0px));
+}
+</style>
