@@ -11,12 +11,12 @@ interface GalleryImage {
 
 const images: GalleryImage[] = [
   { url: 'https://images.unsplash.com/photo-1611173622933-91942d394b04?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Vintage Salon Interior', class: 'md:col-span-1 md:row-span-1' },
-  { url: 'https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?q=80&w=800&auto=format&fit=crop', alt: 'Grooming Dog', class: 'md:col-span-1 md:row-span-1' },
-  { url: resolvePath('saloon_pictures/dog.jpeg'), alt: 'Chien au salon', class: 'md:col-span-2 md:row-span-2', objectPosition: 'object-top' },
+  { url: resolvePath('saloon_pictures/spitz_dog.jpeg'), alt: 'Chien spitz', class: 'md:col-span-1 md:row-span-1', objectPosition: 'object-center' },
+  { url: resolvePath('saloon_pictures/tall_black_dog.jpeg'), alt: 'Grand chien noir', class: 'md:col-span-2 md:row-span-2', objectPosition: 'object-top' },
   { url: resolvePath('saloon_pictures/dog_with_groomer.jpeg'), alt: 'Toilettage de chien', class: 'md:col-span-1 md:row-span-2', objectPosition: 'object-top' },
-  { url: 'https://images.unsplash.com/photo-1534361960057-19889db9621e?q=80&w=800&auto=format&fit=crop', alt: 'Happy Dog', class: 'md:col-span-1 md:row-span-1' },
+  { url: resolvePath('saloon_pictures/small_white_dog.jpeg'), alt: 'Petit chien blanc', class: 'md:col-span-1 md:row-span-1', objectPosition: 'object-top' },
   { url: 'https://images.unsplash.com/photo-1617650927620-7fa98f5c9d5e?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', alt: 'Retro Tools', class: 'md:col-span-2 md:row-span-1' },
-  { url: 'https://images.unsplash.com/photo-1552053831-71594a27632d?q=80&w=800&auto=format&fit=crop', alt: 'Dog in Towel', class: 'md:col-span-1 md:row-span-1' },
+  { url: resolvePath('saloon_pictures/medium_grey_dog.jpeg'), alt: 'Chien gris moyen', class: 'md:col-span-1 md:row-span-1', objectPosition: 'object-top' },
 ];
 
 const imageRefs = ref<HTMLImageElement[]>([]);
@@ -30,8 +30,8 @@ const handleParallax = () => {
       const totalRange = viewHeight + rect.height;
       const progress = (viewHeight - rect.top) / totalRange;
       const clampedProgress = Math.max(0, Math.min(1, progress));
-      // Subtle parallax movement offset (-35px to +35px)
-      const translation = (clampedProgress - 0.5) * -70;
+      // Shift translation downward to keep heads visible (0px to +20px range)
+      const translation = 10 + (clampedProgress - 0.5) * -20;
       img.style.setProperty('--parallax-y', `${translation}px`);
     }
   });
