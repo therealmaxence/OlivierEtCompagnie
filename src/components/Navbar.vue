@@ -17,7 +17,7 @@ const announcements = [
   },
   {
     icon: '🎁',
-    text: "Nouveau : Votre fidélité récompensée ! La <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">10ème</strong> séance est à <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">-50%</strong> ! ✨"
+    text: "Votre fidélité récompensée ! La <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">10ème</strong> séance est à <strong class=\"text-retro-red dark:text-retro-yellow font-display text-lg tracking-wider\">-50%</strong> ! ✨"
   }
 ];
 

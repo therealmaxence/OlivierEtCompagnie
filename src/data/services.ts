@@ -1,4 +1,4 @@
-import { Dog, Sparkles, Scissors, Cat, Bug, Heart } from 'lucide-vue-next';
+import { Dog, Sparkles, Scissors, Cat, Bug, Heart, Smile } from 'lucide-vue-next';
 import type { Component } from 'vue';
 
 export interface Service {
@@ -31,6 +31,16 @@ export const services: Service[] = [
         duration: "Rapide",
         shortDescription: "Soin nourrissant et protecteur pour le poil.",
         longDescription: "Un soin ciblé appliqué sur l'ensemble du pelage pour nourrir le poil en profondeur, lui redonner tout son éclat et sa douceur, tout en facilitant le brossage.",
+        type: 'dog'
+    },
+    {
+        id: 'forfait-chiot',
+        icon: Smile,
+        title: "Forfait Découverte Chiot",
+        price: "25€",
+        duration: "30 - 45 min",
+        shortDescription: "Première bulle de douceur (- de 6 mois).",
+        longDescription: "Une séance découverte ultra douce pour familiariser votre chiot au toilettage. Une expérience ludique, sans stress et parfaitement adaptée à son âge.",
         type: 'dog'
     },
     {

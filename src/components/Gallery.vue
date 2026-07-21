@@ -8,7 +8,7 @@ interface GalleryImage {
 
 const images: GalleryImage[] = [
   { url: resolvePath('saloon_pictures/tall_black_dog.jpeg'), alt: 'Grand chien noir' },
-  { url: 'https://images.unsplash.com/photo-1611173622933-91942d394b04?q=80&w=1170&auto=format&fit=crop', alt: 'Intérieur du salon de toilettage' },
+  { url: resolvePath('saloon_pictures/small_grey_dog.jpeg'), alt: 'Petit chien gris' },
   { url: resolvePath('saloon_pictures/spitz_dog.jpeg'), alt: 'Chien spitz' },
   { url: resolvePath('saloon_pictures/dog_with_groomer.jpeg'), alt: 'Toilettage de chien avec le toiletteur' },
   { url: resolvePath('saloon_pictures/small_white_dog.jpeg'), alt: 'Petit chien blanc' },
