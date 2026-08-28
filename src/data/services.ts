@@ -26,11 +26,11 @@ export const services: Service[] = [
     {
         id: 'soin-pelage',
         icon: Heart,
-        title: "Soin du pelage",
-        price: "7€",
+        title: "Soin profond du pelage",
+        price: "7€ à 12€",
         duration: "Rapide",
-        shortDescription: "Soin nourrissant et protecteur pour le poil.",
-        longDescription: "Un soin ciblé appliqué sur l'ensemble du pelage pour nourrir le poil en profondeur, lui redonner tout son éclat et sa douceur, tout en facilitant le brossage.",
+        shortDescription: "Soin profond, nourrissant et protecteur pour le poil.",
+        longDescription: "Un soin profond ciblé appliqué sur l'ensemble du pelage pour nourrir le poil en profondeur, lui redonner son éclat et sa douceur, tout en facilitant le brossage. Tarif de 7€ à 12€ selon la taille de votre compagnon.",
         type: 'dog'
     },
     {

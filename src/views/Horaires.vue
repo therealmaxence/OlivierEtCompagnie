@@ -2,12 +2,12 @@
 import { Clock, CalendarOff } from 'lucide-vue-next';
 
 const hours = [
-  { day: 'Lundi', time: '8h30 - 19h30' },
-  { day: 'Mardi', time: 'Fermé' },
-  { day: 'Mercredi', time: '8h30 - 19h30' },
-  { day: 'Jeudi', time: 'Fermé' },
-  { day: 'Vendredi', time: '8h30 - 19h30' },
-  { day: 'Samedi', time: 'Fermé' },
+  { day: 'Lundi', time: '8h30 - 19h30 (Sur RDV)' },
+  { day: 'Mardi', time: '8h30 - 19h30 (Sur RDV)' },
+  { day: 'Mercredi', time: '8h30 - 19h30 (Sur RDV)' },
+  { day: 'Jeudi', time: '8h30 - 19h30 (Sur RDV)' },
+  { day: 'Vendredi', time: '8h30 - 19h30 (Sur RDV)' },
+  { day: 'Samedi', time: '8h30 - 19h30 (Sur RDV)' },
   { day: 'Dimanche', time: 'Fermé' },
 ];
 
