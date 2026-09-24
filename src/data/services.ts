@@ -1,4 +1,4 @@
-import { Dog, Sparkles, Scissors, Cat, Bug, Heart, Smile } from 'lucide-vue-next';
+import { Dog, Scissors, Cat, Bug, Heart, Smile } from 'lucide-vue-next';
 import type { Component } from 'vue';
 
 export interface Service {
@@ -21,6 +21,16 @@ export const services: Service[] = [
         duration: "Sur rendez-vous",
         shortDescription: "Débourrage spécifique du sous-poil.",
         longDescription: "Séparation et aération du pelage par un débourrage minutieux, tout en respectant leur sous-poil.",
+        type: 'dog'
+    },
+    {
+        id: 'samoyede',
+        icon: Dog,
+        title: "Spécial Samoyède",
+        price: "Voir tarifs",
+        duration: "2h30 - 3h30",
+        shortDescription: "Forfaits d'entretien régulier et remise à neuf adaptés au sous-poil unique du Samoyède. Soin profond inclus.",
+        longDescription: "Le sous-poil du Samoyède demande une attention particulière. Pour le bien-être de votre chien et pour lisser votre budget annuel, le salon propose des forfaits d'entretien régulier après une première remise à neuf.",
         type: 'dog'
     },
     {
@@ -51,16 +61,6 @@ export const services: Service[] = [
         duration: "Rapide",
         shortDescription: "Comprend le soin des coussinets.",
         longDescription: "Pour le confort de sa marche, cette prestation inclut la coupe de ses griffes ainsi qu'un baume soin appliqué sur ses coussinets.",
-        type: 'dog'
-    },
-    {
-        id: 'soin-visage',
-        icon: Sparkles,
-        title: "Soin du visage",
-        price: "12€",
-        duration: "Rapide",
-        shortDescription: "Nettoyage des yeux et des oreilles, et baume pour la truffe.",
-        longDescription: "Le soin idéal entre deux bains pour rafraichir son visage, il nettoie en douceur le contour des yeux et le conduit de ses oreilles, et comprend l'application d'un baume protecteur pour sa truffe.",
         type: 'dog'
     },
     {

@@ -22,6 +22,9 @@ onMounted(() => {
   if (route.query.service) {
     form.value.serviceDog = route.query.service as string;
   }
+  if (route.query.breed) {
+    form.value.dogBreed = route.query.breed as string;
+  }
 });
 
 
