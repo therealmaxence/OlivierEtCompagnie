@@ -13,6 +13,7 @@ import { SITE_INFO } from '../data/siteInfo';
       <div class="text-center md:text-left">
         <h2 class="font-display text-3xl mb-2">{{ SITE_INFO.name }}</h2>
         <p class="font-body opacity-80 max-w-xs">Le rendez-vous beauté pour votre meilleur ami, grand ou petit.</p>
+        <p class="font-body text-xs opacity-60 mt-2">À Culoz, situé entre Seyssel et Aix-les-Bains.</p>
       </div>
 
       <div class="text-center md:text-right font-body">
