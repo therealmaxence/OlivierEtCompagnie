@@ -1,0 +1,43 @@
+name: Scheduled merge tarifs 2027
+
+on:
+  schedule:
+    # 31 déc. 23h00 UTC = 1er janv. 00h00 heure de Paris (CET, UTC+1)
+    - cron: '0 23 31 12 *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  merge-tarifs:
+    runs-on: ubuntu-latest
+    outputs:
+      merged: ${{ steps.merge.outputs.merged }}
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Merge tarifs-2027 into master
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git fetch origin tarifs-2027
+          if git merge-base --is-ancestor origin/tarifs-2027 HEAD; then
+            echo "merged=false" >> "$GITHUB_OUTPUT"
+            echo "tarifs-2027 is already merged into master."
+            exit 0
+          fi
+          git merge --no-ff origin/tarifs-2027 -m "chore: apply 2027 pricing update"
+          git push origin master
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: merge-tarifs
+    if: needs.merge.outputs.merged == 'true'
+    uses: ./.github/workflows/gh-pages.yml
+    secrets: inherit
