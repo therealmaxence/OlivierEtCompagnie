@@ -56,9 +56,9 @@ import { Droplets, Settings2, Scissors } from 'lucide-vue-next';
                 <span class="p-2 bg-retro-pink text-white rounded-full"><Settings2 :size="24" class="rotate-90" /></span>
                 TONTE
               </td>
-              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 38 €</td>
-              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 48 €</td>
-              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 68 €</td>
+              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 40 €</td>
+              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 50 €</td>
+              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 70 €</td>
               <td class="p-6">À PARTIR DE 95 €</td>
             </tr>
             <!-- Coupe -->
@@ -67,9 +67,9 @@ import { Droplets, Settings2, Scissors } from 'lucide-vue-next';
                 <span class="p-2 bg-retro-red text-white rounded-full"><Scissors :size="24" /></span>
                 COUPE
               </td>
-              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 48 €</td>
-              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 58 €</td>
-              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 78 €</td>
+              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 50 €</td>
+              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 60 €</td>
+              <td class="p-6 border-r-4 border-retro-chocolate dark:border-retro-cream">À PARTIR DE 80 €</td>
               <td class="p-6">SUR DEVIS<br><span class="text-sm font-normal opacity-80">(BASE DE 40€/H)</span></td>
             </tr>
           </tbody>
